@@ -1,0 +1,3403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm C# Cơ Bản &amp; GitHub (130 Câu)</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (Visual Studio / GitHub Inspired)
+       ========================================================================== */
+    :root {
+      --bg-app: #f6f8fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f3f6;
+      --bg-code: #1e1e1e;
+      --bg-code-gutter: #252526;
+      --text-primary: #1f2328;
+      --text-secondary: #59636e;
+      --text-muted: #818b98;
+      --border-color: #d1d9e0;
+      --border-strong: #afb8c1;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --accent-soft: rgba(9, 105, 218, 0.1);
+      --purple: #8250df;
+      --purple-soft: rgba(130, 80, 223, 0.12);
+      --success: #1a7f37;
+      --success-soft: rgba(26, 127, 55, 0.12);
+      --danger: #cf222e;
+      --danger-soft: rgba(207, 34, 46, 0.12);
+      --warning: #bf8700;
+      --warning-soft: rgba(191, 135, 0, 0.14);
+      --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.05);
+      --shadow-md: 0 4px 12px rgba(31, 35, 40, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0d1117;
+      --bg-surface: #161b22;
+      --bg-subtle: #21262d;
+      --bg-code: #0d1117;
+      --bg-code-gutter: #161b22;
+      --text-primary: #e6edf3;
+      --text-secondary: #9198a1;
+      --text-muted: #6e7681;
+      --border-color: #30363d;
+      --border-strong: #484f58;
+      --accent: #4493f8;
+      --accent-hover: #58a6ff;
+      --accent-soft: rgba(68, 147, 248, 0.15);
+      --purple: #a371f7;
+      --purple-soft: rgba(163, 113, 247, 0.18);
+      --success: #3fb950;
+      --success-soft: rgba(63, 185, 80, 0.15);
+      --danger: #f85149;
+      --danger-soft: rgba(248, 81, 73, 0.15);
+      --warning: #d29922;
+      --warning-soft: rgba(210, 153, 34, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT & HEADER
+       ========================================================================== */
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS, BADGES & CARDS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 38px;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      min-height: 32px;
+    }
+
+    .btn-lg {
+      padding: 12px 24px;
+      font-size: 1rem;
+      min-height: 46px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    /* ==========================================================================
+       5. HOME SCREEN
+       ========================================================================== */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--bg-surface);
+      position: relative;
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent);
+    }
+
+    .mode-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mode-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mode-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: var(--bg-surface);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .topic-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .topic-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .config-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .checkbox-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-inline input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       6. QUIZ WORKSPACE
+       ========================================================================== */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* Code Block with Line Numbers & Syntax Highlighting */
+    .code-wrapper {
+      background: var(--bg-code);
+      border: 1px solid #30363d;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #d4d4d4;
+    }
+
+    .code-header {
+      background: var(--bg-code-gutter);
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      color: #9da5b4;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .code-table td {
+      padding: 0 12px;
+      vertical-align: top;
+      white-space: pre;
+    }
+
+    .code-table .line-num {
+      width: 1%;
+      min-width: 36px;
+      text-align: right;
+      color: #6e7681;
+      background: var(--bg-code-gutter);
+      border-right: 1px solid #30363d;
+      user-select: none;
+      padding-right: 10px;
+    }
+
+    .code-table tr:first-child td { padding-top: 8px; }
+    .code-table tr:last-child td { padding-bottom: 8px; }
+
+    /* VS Dark+ Syntax Colors */
+    .tok-kw { color: #569cd6; font-weight: 600; }
+    .tok-type { color: #4ec9b0; }
+    .tok-str { color: #ce9178; }
+    .tok-num { color: #b5cea8; }
+    .tok-cmt { color: #6a9955; font-style: italic; }
+
+    /* Answer Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+      background: var(--bg-subtle);
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .explanation-box.correct {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .explanation-box.wrong {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .shortcut-bar {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      box-shadow: inset 0 -1px 0 var(--border-color);
+      color: var(--text-primary);
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card {
+      position: sticky;
+      top: 76px;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+      margin-bottom: 12px;
+    }
+
+    .q-num-btn {
+      position: relative;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .q-num-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .q-num-btn.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      font-weight: 800;
+    }
+
+    .q-num-btn.answered {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .q-num-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .q-num-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .q-num-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Timer Pill */
+    .timer-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .timer-pill.urgent {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* ==========================================================================
+       7. RESULT & REVIEW SCREEN
+       ========================================================================== */
+    .result-hero {
+      text-align: center;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .progress-row {
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+    }
+
+    /* ==========================================================================
+       8. CUSTOM MODAL & TOAST (NO alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand" id="brandHomeBtn" title="Về màn hình chính">
+        <div class="brand-icon">C#</div>
+        <div>
+          <div>Ôn Thi C# &amp; GitHub</div>
+          <div style="font-size:0.74rem;font-weight:500;color:var(--text-secondary);">Ngân hàng 130 câu hỏi Offline</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span id="headerTimer" class="timer-pill hidden">00:00</span>
+        <button id="headerSubmitBtn" class="btn btn-primary btn-sm hidden">Nộp bài</button>
+        <button id="themeToggleBtn" class="btn btn-sm" title="Chuyển chế độ Sáng / Tối">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- ======================================================================
+         SCREEN 1: HOME / CONFIGURATION
+         ====================================================================== -->
+    <section id="homeScreen">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Tổng ngân hàng câu hỏi</div>
+            <div class="stat-value" id="statTotalQ">130</div>
+          </div>
+          <span class="badge badge-purple">70% Lý thuyết • 30% Code</span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Câu từng làm sai (đã lưu)</div>
+            <div class="stat-value" id="statWrongQ" style="color:var(--danger);">0</div>
+          </div>
+          <button id="clearWrongBtn" class="btn btn-sm">Xóa lịch sử sai</button>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Câu phù hợp bộ lọc hiện tại</div>
+            <div class="stat-value" id="statMatchedQ" style="color:var(--accent);">130</div>
+          </div>
+          <span class="badge badge-accent">7 Chuyên đề</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- Mode Selection -->
+        <div class="section-title">1. Chọn chế độ làm bài</div>
+        <div class="mode-grid" id="modeGrid">
+          <div class="mode-card active" data-mode="practice">
+            <h3>Ôn tập (Practice) <span class="badge badge-success">Khuyên dùng</span></h3>
+            <p>Chọn đáp án xong hiện ngay đúng/sai và khung giải thích chi tiết bản chất.</p>
+          </div>
+          <div class="mode-card" data-mode="exam">
+            <h3>Thi thử (Exam) <span class="badge badge-warning">Đếm ngược</span></h3>
+            <p>Giấu đáp án trong lúc làm, tự động đếm ngược thời gian và chấm điểm khi nộp bài.</p>
+          </div>
+          <div class="mode-card" data-mode="wrong">
+            <h3>Ôn câu hay sai <span class="badge badge-danger" id="modeWrongBadge">0 câu</span></h3>
+            <p>Tự động lọc những câu bạn từng trả lời sai (lưu trên trình duyệt) để cày lại.</p>
+          </div>
+        </div>
+
+        <!-- Exam Time Setting (Visible only in Exam mode) -->
+        <div id="examTimeBox" class="hidden" style="margin-bottom:20px;padding:12px 14px;background:var(--bg-subtle);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <span style="font-size:0.9rem;font-weight:600;">⏱ Thời gian thi thử mỗi câu:</span>
+          <div class="pill-group" id="timePerQPills">
+            <button class="pill-btn" data-sec="30">30 giây/câu</button>
+            <button class="pill-btn active" data-sec="45">45 giây/câu (Mặc định)</button>
+            <button class="pill-btn" data-sec="60">60 giây/câu</button>
+            <button class="pill-btn" data-sec="90">90 giây/câu</button>
+          </div>
+        </div>
+
+        <!-- Topic Filters -->
+        <div class="section-title">
+          <span>2. Chọn chuyên đề muốn ôn</span>
+          <div style="display:flex;gap:8px;">
+            <button id="selectAllTopicsBtn" class="btn btn-sm">Chọn tất cả</button>
+            <button id="deselectAllTopicsBtn" class="btn btn-sm">Bỏ chọn tất cả</button>
+          </div>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+
+        <!-- Quantity & Shuffle Options -->
+        <div class="config-row">
+          <div>
+            <div style="font-size:0.85rem;font-weight:700;margin-bottom:8px;color:var(--text-secondary);">3. Số lượng câu hỏi</div>
+            <div class="pill-group" id="countPills">
+              <button class="pill-btn" data-count="10">10 câu</button>
+              <button class="pill-btn active" data-count="20">20 câu</button>
+              <button class="pill-btn" data-count="40">40 câu</button>
+              <button class="pill-btn" data-count="60">60 câu</button>
+              <button class="pill-btn" data-count="all">Tất cả</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="shuffleQCheck" checked />
+              <span>Đảo thứ tự câu hỏi</span>
+            </label>
+            <label class="checkbox-inline">
+              <input type="checkbox" id="shuffleOptCheck" checked />
+              <span>Đảo thứ tự đáp án A / B / C / D</span>
+            </label>
+          </div>
+
+          <div>
+            <button id="startQuizBtn" class="btn btn-primary btn-lg">Bắt đầu làm bài →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: QUIZ WORKSPACE
+         ====================================================================== -->
+    <section id="quizScreen" class="hidden">
+      <div class="quiz-layout">
+        <!-- Main Question Column -->
+        <div class="card">
+          <div class="quiz-meta">
+            <div class="quiz-meta-left">
+              <span class="badge badge-accent" id="qProgressBadge">Câu 1 / 20</span>
+              <span class="badge badge-purple" id="qTopicBadge">Chuyên đề</span>
+              <span class="badge badge-warning" id="qTypeBadge">Lý thuyết</span>
+            </div>
+            <button id="flagBtn" class="btn btn-sm">⚑ Đánh dấu (F)</button>
+          </div>
+
+          <div id="questionText" class="question-text"></div>
+          <div id="codeContainer" class="hidden"></div>
+          <div id="optionsContainer" class="options-list"></div>
+
+          <div id="explanationBox" class="explanation-box hidden">
+            <div class="explanation-title" id="explanationTitle">Giải thích</div>
+            <div id="explanationText"></div>
+          </div>
+
+          <div class="quiz-nav">
+            <button id="prevBtn" class="btn">← Câu trước</button>
+            <div style="display:flex;gap:8px;">
+              <button id="finishQuizBtn" class="btn btn-success">Nộp bài &amp; Xem kết quả</button>
+              <button id="nextBtn" class="btn btn-primary">Câu tiếp →</button>
+            </div>
+          </div>
+
+          <div class="shortcut-bar">
+            <span>Phím tắt:</span>
+            <span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>-<kbd>4</kbd> Chọn đáp án</span>
+            <span><kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>Enter</kbd> Chuyển câu</span>
+            <span><kbd>F</kbd> Đánh dấu</span>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Question Palette -->
+        <aside class="card sidebar-card">
+          <div class="section-title" style="font-size:0.95rem;">
+            <span>Danh sách câu hỏi</span>
+            <span id="answeredCountText" style="font-size:0.82rem;color:var(--text-secondary);">0/20</span>
+          </div>
+          <div id="questionPalette" class="q-grid"></div>
+          <div class="legend-list">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--bg-surface);"></span>Chưa làm</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--accent-soft);border-color:var(--accent);"></span>Đã làm</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--success-soft);border-color:var(--success);"></span>Đúng</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--danger-soft);border-color:var(--danger);"></span>Sai</div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--warning);border-radius:50%;"></span>Đã Flag</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: RESULT & REVIEW
+         ====================================================================== -->
+    <section id="resultScreen" class="hidden">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="result-hero">
+          <span class="badge badge-accent" id="resultModeBadge">Hoàn thành bài làm</span>
+          <div class="score-big" id="resultScore10">8.5 / 10</div>
+          <div id="resultPercentText" style="font-size:1.05rem;font-weight:600;color:var(--text-secondary);">Tỷ lệ đúng: 85%</div>
+        </div>
+
+        <div class="result-grid">
+          <div class="stat-card">
+            <div><div class="stat-label">Số câu đúng</div><div class="stat-value" id="resCorrect" style="color:var(--success);">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Số câu sai</div><div class="stat-value" id="resWrong" style="color:var(--danger);">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Bỏ trống</div><div class="stat-value" id="resUnanswered" style="color:var(--text-muted);">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div><div class="stat-label">Thời gian làm</div><div class="stat-value" id="resTime" style="font-size:1.35rem;">00:00</div></div>
+          </div>
+        </div>
+
+        <div class="section-title">Phân tích điểm yếu theo chuyên đề</div>
+        <div id="topicBreakdown" style="margin-bottom:20px;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <button id="retryWrongNowBtn" class="btn btn-danger">Làm lại ngay các câu vừa sai</button>
+          <button id="toggleReviewBtn" class="btn btn-primary">Xem lại chi tiết toàn bộ bài</button>
+          <button id="backHomeBtn" class="btn">Về màn hình chính</button>
+        </div>
+      </div>
+
+      <!-- Detailed Review Container -->
+      <div id="reviewSection" class="card hidden">
+        <div class="section-title">
+          <span>Xem lại chi tiết bài làm</span>
+          <div class="pill-group" id="reviewFilterPills">
+            <button class="pill-btn active" data-filter="all">Tất cả</button>
+            <button class="pill-btn" data-filter="wrong">Chỉ câu sai / bỏ trống</button>
+            <button class="pill-btn" data-filter="flagged">Câu đã đánh dấu (Flag)</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">Xác nhận</div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn">Hủy</button>
+        <button id="modalConfirmBtn" class="btn btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       NGÂN HÀNG 130 CÂU HỎI ĐỘC LẬP (91 LÝ THUYẾT - 39 ĐỌC CODE / TÌNH HUỐNG)
+       ========================================================================== */
+    const TOPICS = [
+      "Cú pháp & Kiểu dữ liệu",
+      "Điều khiển & Vòng lặp",
+      "Mảng, Chuỗi & List",
+      "Hàm (Method) & Tham số",
+      "OOP (Hướng đối tượng)",
+      "Lỗi & Debug trên Visual Studio",
+      "GitHub (Giao diện trực quan)"
+    ];
+
+    const QUESTIONS = [
+      /* ==================== 1. CÚ PHÁP & KIỂU DỮ LIỆU (20 câu: 14 LT, 6 Code) ==================== */
+      {
+        id: 1, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Trong C#, kiểu dữ liệu nào sau đây là kiểu tham chiếu (Reference Type)?",
+        code: null,
+        options: ["int", "double", "string", "bool"],
+        answer: 2,
+        explanation: "string, class, array, object là kiểu tham chiếu (lưu dữ liệu trên Heap). Các kiểu int, double, bool, char, struct là kiểu tham trị (Value Type)."
+      },
+      {
+        id: 2, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Kiểu dữ liệu nào trong C# phù hợp nhất để lưu trữ số tiền tệ nhằm tránh sai số làm tròn dấu phẩy động?",
+        code: null,
+        options: ["float", "double", "decimal", "long"],
+        answer: 2,
+        explanation: "decimal có độ chính xác 28-29 chữ số thập phân, được thiết kế chuyên biệt cho tính toán tài chính và tiền tệ."
+      },
+      {
+        id: 3, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Điểm khác biệt chính giữa int.Parse(s) và int.TryParse(s, out int result) là gì?",
+        code: null,
+        options: [
+          "TryParse không ném ngoại lệ khi chuỗi sai định dạng mà trả về false",
+          "Parse luôn trả về 0 nếu chuỗi không hợp lệ",
+          "TryParse chỉ hoạt động với số dương",
+          "Parse chạy chậm hơn TryParse gấp nhiều lần"
+        ],
+        answer: 0,
+        explanation: "int.Parse sẽ ném FormatException nếu chuỗi không phải số hợp lệ, còn int.TryParse trả về bool (true/false) an toàn hơn."
+      },
+      {
+        id: 4, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Khi truyền giá trị null vào Convert.ToInt32(null), kết quả nhận được là gì?",
+        code: null,
+        options: ["Ném ngoại lệ ArgumentNullException", "Trả về 0", "Trả về -1", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "Khác với int.Parse(null) gây ArgumentNullException, Convert.ToInt32(null) trả về giá trị mặc định là 0."
+      },
+      {
+        id: 5, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Phát biểu nào sau đây đúng về từ khóa var trong C#?",
+        code: null,
+        options: [
+          "Biến var có thể đổi sang kiểu dữ liệu khác trong quá trình chạy",
+          "Biến var bắt buộc phải được khởi tạo giá trị ngay khi khai báo",
+          "var có thể dùng làm kiểu trả về của phương thức",
+          "var có thể khai báo mà không cần gán giá trị, mặc định là null"
+        ],
+        answer: 1,
+        explanation: "var là kiểu ngầm định (implicitly typed), trình biên dịch suy luận kiểu tại thời điểm biên dịch nên bắt buộc phải gán giá trị khởi tạo ngay."
+      },
+      {
+        id: 6, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Từ khóa const trong C# có đặc điểm nào sau đây?",
+        code: null,
+        options: [
+          "Có thể gán lại giá trị trong Constructor",
+          "Phải được gán giá trị ngay tại lúc khai báo và không thể thay đổi",
+          "Chỉ dùng được cho kiểu số nguyên",
+          "Có thể nhận giá trị từ Console.ReadLine()"
+        ],
+        answer: 1,
+        explanation: "Hằng số const phải có giá trị xác định tại thời điểm biên dịch (compile-time) và không bao giờ thay đổi được."
+      },
+      {
+        id: 7, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Khai báo int? age = null; trong C# có ý nghĩa gì?",
+        code: null,
+        options: [
+          "Khai báo biến age có thể chứa số nguyên hoặc giá trị null",
+          "Khai báo một mảng số nguyên",
+          "Báo lỗi cú pháp vì int là kiểu tham trị",
+          "Tự động ép kiểu age sang string"
+        ],
+        answer: 0,
+        explanation: "Dấu ? sau kiểu tham trị tạo ra Nullable Value Type (Nullable<int>), cho phép biến nhận thêm giá trị null."
+      },
+      {
+        id: 8, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Toán tử ?? (null-coalescing) trong biểu thức string name = input ?? \"Khách\"; làm nhiệm vụ gì?",
+        code: null,
+        options: [
+          "So sánh input có bằng \"Khách\" không",
+          "Nếu input là null thì gán \"Khách\", ngược lại gán giá trị của input",
+          "Nối chuỗi input với \"Khách\"",
+          "Kiểm tra input có phải chuỗi rỗng \"\" hay không"
+        ],
+        answer: 1,
+        explanation: "Toán tử ?? trả về toán hạng bên trái nếu nó khác null; nếu bên trái là null thì trả về toán hạng bên phải."
+      },
+      {
+        id: 9, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Toán tử ?. (null-conditional) trong C# giúp ích gì khi truy cập thành viên của đối tượng?",
+        code: null,
+        options: [
+          "Tự động khởi tạo đối tượng mới nếu nó null",
+          "Tránh NullReferenceException bằng cách trả về null nếu đối tượng trước dấu ?. là null",
+          "Ép kiểu đối tượng sang kiểu string",
+          "Xóa đối tượng khỏi bộ nhớ"
+        ],
+        answer: 1,
+        explanation: "Ví dụ s?.Length sẽ trả về null thay vì ném NullReferenceException khi s đang là null."
+      },
+      {
+        id: 10, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Trong C#, ép kiểu ngầm định (Implicit Casting) xảy ra trong trường hợp nào sau đây?",
+        code: null,
+        options: ["Từ double sang int", "Từ int sang double", "Từ string sang int", "Từ long sang short"],
+        answer: 1,
+        explanation: "Ép kiểu ngầm định diễn ra an toàn khi chuyển từ kiểu có miền giá trị nhỏ hơn sang lớn hơn (như int -> long -> float -> double)."
+      },
+      {
+        id: 11, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Khi gán một biến kiểu tham trị (Value Type) cho một biến khác (ví dụ: int b = a;), điều gì xảy ra?",
+        code: null,
+        options: [
+          "Cả hai biến cùng trỏ tới một vùng nhớ trên Heap",
+          "Giá trị của a được sao chép độc lập sang b",
+          "Thay đổi b sẽ làm thay đổi a",
+          "Biến a bị đặt về 0"
+        ],
+        answer: 1,
+        explanation: "Với Value Type, phép gán sao chép toàn bộ giá trị sang vùng nhớ mới nên hai biến hoàn toàn độc lập."
+      },
+      {
+        id: 12, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Hậu tố nào bắt buộc phải thêm sau số thực thập phân để C# hiểu đó là kiểu float (ví dụ: 3.14...)?",
+        code: null,
+        options: ["d hoặc D", "m hoặc M", "f hoặc F", "l hoặc L"],
+        answer: 2,
+        explanation: "Mặc định số thực như 3.14 là double. Muốn khai báo float phải thêm hậu tố f/F (3.14f), decimal thêm m/M (3.14m)."
+      },
+      {
+        id: 13, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Trong C#, ký tự đơn (kiểu char) được đặt trong cặp dấu nào?",
+        code: null,
+        options: ["Dấu nháy kép \" \"", "Dấu nháy đơn ' '", "Dấu ngoặc vuông [ ]", "Dấu nháy ngược ` `"],
+        answer: 1,
+        explanation: "Kiểu char dùng nháy đơn (ví dụ 'A'), còn kiểu string dùng nháy kép (ví dụ \"A\")."
+      },
+      {
+        id: 14, topic: "Cú pháp & Kiểu dữ liệu", type: "Lý thuyết",
+        question: "Phạm vi (Scope) của một biến cục bộ khai báo bên trong khối lệnh { ... } của một câu lệnh if là gì?",
+        code: null,
+        options: [
+          "Dùng được ở toàn bộ chương trình",
+          "Dùng được trong toàn bộ class",
+          "Chỉ tồn tại và truy cập được bên trong cặp ngoặc nhọn { ... } đó",
+          "Dùng được ở các hàm khác cùng namespace"
+        ],
+        answer: 2,
+        explanation: "Biến cục bộ chỉ có phạm vi hoạt động trong khối lệnh (block) mà nó được khai báo."
+      },
+      {
+        id: 15, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Đoạn code C# sau sẽ in ra màn hình kết quả gì?",
+        code: "int a = 7;\nint b = 2;\ndouble c = a / b;\nConsole.WriteLine(c);",
+        options: ["3.5", "3", "4", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "a và b đều là int nên phép chia a / b là chia nguyên cho kết quả 3, sau đó mới gán ngầm định vào double thành 3."
+      },
+      {
+        id: 16, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Giá trị in ra của đoạn code sau là bao nhiêu?",
+        code: "int x = 5;\nint y = x++;\nint z = ++x;\nConsole.WriteLine($\"{y} {z}\");",
+        options: ["5 6", "6 7", "5 7", "6 6"],
+        answer: 2,
+        explanation: "y = x++ gán y = 5 rồi tăng x lên 6. Sau đó z = ++x tăng x lên 7 rồi gán z = 7."
+      },
+      {
+        id: 17, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả nào?",
+        code: "string s = null;\nint len = s?.Length ?? -1;\nConsole.WriteLine(len);",
+        options: ["0", "-1", "null", "Ném NullReferenceException"],
+        answer: 1,
+        explanation: "Vì s là null nên s?.Length trả về null, sau đó toán tử ?? lấy giá trị mặc định bên phải là -1."
+      },
+      {
+        id: 18, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Kết quả của đoạn code sau là gì?",
+        code: "double d = 9.8;\nint n = (int)d;\nConsole.WriteLine(n);",
+        options: ["10", "9", "9.8", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "Ép kiểu tường minh (int) sẽ cắt bỏ phần thập phân (truncate) chứ không làm tròn, nên 9.8 thành 9."
+      },
+      {
+        id: 19, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "int a = 10;\nint b = a;\nb = 20;\nConsole.WriteLine($\"{a}-{b}\");",
+        options: ["20-20", "10-20", "10-10", "20-10"],
+        answer: 1,
+        explanation: "int là kiểu tham trị nên thay đổi b không ảnh hưởng tới a."
+      },
+      {
+        id: 20, topic: "Cú pháp & Kiểu dữ liệu", type: "Đọc code",
+        question: "Kết quả in ra của đoạn code sau là gì?",
+        code: "bool ok = int.TryParse(\"12a\", out int num);\nConsole.WriteLine($\"{ok}-{num}\");",
+        options: ["True-12", "False-0", "False-12", "Ném FormatException"],
+        answer: 1,
+        explanation: "\"12a\" không phải số nguyên hợp lệ nên TryParse trả về False và gán giá trị mặc định 0 cho num."
+      },
+
+      /* ==================== 2. ĐIỀU KHIỂN & VÒNG LẶP (15 câu: 9 LT, 6 Code) ==================== */
+      {
+        id: 21, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Sự khác biệt cơ bản giữa vòng lặp while và do-while là gì?",
+        code: null,
+        options: [
+          "while luôn chạy ít nhất 1 lần, còn do-while có thể không chạy lần nào",
+          "do-while luôn thực thi thân vòng lặp ít nhất 1 lần trước khi kiểm tra điều kiện",
+          "do-while chỉ dùng khi biết trước số lần lặp",
+          "Không có sự khác biệt nào"
+        ],
+        answer: 1,
+        explanation: "while kiểm tra điều kiện trước khi chạy; do-while chạy thân vòng lặp trước rồi mới kiểm tra điều kiện ở cuối."
+      },
+      {
+        id: 22, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Trong câu lệnh switch-case của C#, phát biểu nào sau đây là đúng?",
+        code: null,
+        options: [
+          "Mỗi nhánh case có code bên trong bắt buộc phải kết thúc bằng break, return hoặc throw",
+          "Nhánh default bắt buộc phải có trong mọi câu lệnh switch",
+          "switch không hỗ trợ kiểu string",
+          "Không cần break, C# sẽ tự thoát khỏi switch sau mỗi case"
+        ],
+        answer: 0,
+        explanation: "C# không cho phép fall-through giữa các nhánh case có lệnh bên trong; mỗi nhánh phải kết thúc bằng break/return/throw."
+      },
+      {
+        id: 23, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Lệnh continue bên trong vòng lặp có tác dụng gì?",
+        code: null,
+        options: [
+          "Thoát hoàn toàn khỏi vòng lặp hiện tại",
+          "Bỏ qua phần còn lại của lần lặp hiện tại và chuyển ngay sang lần lặp kế tiếp",
+          "Kết thúc toàn bộ chương trình",
+          "Quay lại chạy từ đầu hàm Main"
+        ],
+        answer: 1,
+        explanation: "break thoát hẳn vòng lặp, còn continue chỉ bỏ qua các lệnh phía sau nó trong lượt lặp hiện tại."
+      },
+      {
+        id: 24, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Trong vòng lặp foreach (int item in arr), điều gì xảy ra nếu bạn cố gán item = 10; bên trong vòng lặp?",
+        code: null,
+        options: [
+          "Phần tử trong mảng đổi thành 10",
+          "Lỗi biên dịch vì biến lặp của foreach là chỉ đọc (read-only)",
+          "Bỏ qua lệnh gán mà không báo lỗi",
+          "Ném ngoại lệ lúc chạy"
+        ],
+        answer: 1,
+        explanation: "Biến lặp trong foreach là biến chỉ đọc (iteration variable), không thể gán lại trực tiếp."
+      },
+      {
+        id: 25, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Cú pháp đúng của toán tử điều kiện 3 ngôi (ternary operator) trong C# là gì?",
+        code: null,
+        options: [
+          "điều_kiện ? giá_trị_đúng : giá_trị_sai",
+          "điều_kiện : giá_trị_đúng ? giá_trị_sai",
+          "if (điều_kiện) ? giá_trị_đúng : giá_trị_sai",
+          "điều_kiện ?? giá_trị_đúng : giá_trị_sai"
+        ],
+        answer: 0,
+        explanation: "Toán tử 3 ngôi có cú pháp: condition ? trueExpression : falseExpression."
+      },
+      {
+        id: 26, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Vòng lặp for (;;) trong C# sẽ hoạt động như thế nào?",
+        code: null,
+        options: [
+          "Lỗi biên dịch vì thiếu cả 3 thành phần",
+          "Không chạy lần nào",
+          "Tạo thành vòng lặp vô hạn (tương đương while(true))",
+          "Chạy đúng 1 lần rồi dừng"
+        ],
+        answer: 2,
+        explanation: "Cả 3 phần trong for đều là tùy chọn; khi bỏ trống điều kiện, nó luôn được hiểu là true (vòng lặp vô hạn)."
+      },
+      {
+        id: 27, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Khi có 2 vòng lặp lồng nhau, lệnh break đặt ở vòng lặp bên trong sẽ thoát khỏi đâu?",
+        code: null,
+        options: [
+          "Thoát khỏi cả hai vòng lặp",
+          "Chỉ thoát khỏi vòng lặp bên trong chứa nó",
+          "Thoát khỏi hàm hiện tại",
+          "Không có tác dụng"
+        ],
+        answer: 1,
+        explanation: "break chỉ thoát khỏi vòng lặp (hoặc switch) gần nhất bao quanh nó."
+      },
+      {
+        id: 28, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Toán tử && (AND ngắn mạch) khác gì so với toán tử & khi dùng với kiểu bool?",
+        code: null,
+        options: [
+          "&& sẽ không đánh giá vế phải nếu vế trái đã là false",
+          "&& luôn đánh giá cả hai vế",
+          "& nhanh hơn && trong mọi trường hợp",
+          "Không có gì khác nhau"
+        ],
+        answer: 0,
+        explanation: "&& sử dụng cơ chế short-circuit: nếu vế trái false, kết quả chắc chắn false nên bỏ qua vế phải."
+      },
+      {
+        id: 29, topic: "Điều khiển & Vòng lặp", type: "Lý thuyết",
+        question: "Vòng lặp nào thường được ưu tiên nhất khi cần duyệt qua tất cả phần tử của một mảng/List mà không cần quan tâm đến chỉ số (index)?",
+        code: null,
+        options: ["while", "do-while", "foreach", "switch"],
+        answer: 2,
+        explanation: "foreach ngắn gọn, dễ đọc và tránh được lỗi vượt quá chỉ số mảng (IndexOutOfRangeException)."
+      },
+      {
+        id: 30, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "int sum = 0;\nfor (int i = 1; i <= 5; i++)\n{\n    if (i == 3) continue;\n    sum += i;\n}\nConsole.WriteLine(sum);",
+        options: ["15", "12", "3", "6"],
+        answer: 1,
+        explanation: "Khi i = 3, lệnh continue bỏ qua sum += 3. Tổng là 1 + 2 + 4 + 5 = 12."
+      },
+      {
+        id: 31, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "int x = 10;\ndo\n{\n    Console.Write(x + \" \");\n    x += 5;\n} while (x < 10);",
+        options: ["Không in ra gì", "10 ", "10 15 ", "Vòng lặp vô hạn"],
+        answer: 1,
+        explanation: "do-while chạy ít nhất 1 lần: in ra 10, tăng x lên 15, sau đó kiểm tra 15 < 10 (false) nên dừng."
+      },
+      {
+        id: 32, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Vòng lặp sau in ra bao nhiêu số?",
+        code: "for (int i = 0; i < 10; i += 3)\n{\n    Console.Write(i + \" \");\n}",
+        options: ["3 số", "4 số", "5 số", "10 số"],
+        answer: 1,
+        explanation: "Các giá trị của i là: 0, 3, 6, 9 (tổng cộng 4 số)."
+      },
+      {
+        id: 33, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Kết quả in ra của đoạn code sau là gì?",
+        code: "int n = 4;\nstring res = (n % 2 == 0) ? \"Chan\" : \"Le\";\nConsole.WriteLine(res);",
+        options: ["Chan", "Le", "True", "0"],
+        answer: 0,
+        explanation: "4 % 2 == 0 là đúng (true), nên toán tử 3 ngôi trả về \"Chan\"."
+      },
+      {
+        id: 34, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả nào?",
+        code: "for (int i = 1; i <= 5; i++)\n{\n    if (i == 4) break;\n    Console.Write(i);\n}",
+        options: ["1234", "123", "1235", "12345"],
+        answer: 1,
+        explanation: "Khi i = 4, lệnh break thoát khỏi vòng lặp trước khi in 4. Kết quả là 123."
+      },
+      {
+        id: 35, topic: "Điều khiển & Vòng lặp", type: "Đọc code",
+        question: "Giá trị cuối cùng của biến count là bao nhiêu?",
+        code: "int count = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 2; j++)\n        count++;\nConsole.WriteLine(count);",
+        options: ["5", "6", "3", "2"],
+        answer: 1,
+        explanation: "Vòng ngoài chạy 3 lần, mỗi lần vòng trong chạy 2 lần => 3 * 2 = 6."
+      },
+
+      /* ==================== 3. MẢNG, CHUỖI & LIST (15 câu: 10 LT, 5 Code) ==================== */
+      {
+        id: 36, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Chỉ số (index) của phần tử đầu tiên trong mảng C# bắt đầu từ số mấy?",
+        code: null,
+        options: ["1", "0", "-1", "Tùy người lập trình chọn"],
+        answer: 1,
+        explanation: "Mảng và List trong C# đều đánh chỉ số bắt đầu từ 0 đến Length - 1."
+      },
+      {
+        id: 37, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Điểm khác biệt quan trọng nhất giữa mảng (int[]) và List<int> là gì?",
+        code: null,
+        options: [
+          "Mảng có kích thước cố định sau khi khởi tạo, còn List<int> có thể tự co giãn kích thước",
+          "List<int> không thể truy cập phần tử bằng chỉ số [i]",
+          "Mảng có thể chứa nhiều kiểu dữ liệu khác nhau cùng lúc",
+          "List<int> không dùng được trong vòng lặp foreach"
+        ],
+        answer: 0,
+        explanation: "Mảng (Array) có kích thước cố định; List<T> là tập hợp động cho phép Add/Remove linh hoạt."
+      },
+      {
+        id: 38, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Thuộc tính nào dùng để lấy số lượng phần tử hiện có của một List<T>?",
+        code: null,
+        options: ["Length", "Size", "Count", "Total"],
+        answer: 2,
+        explanation: "Mảng dùng .Length, còn List<T> (và các Collection) dùng .Count."
+      },
+      {
+        id: 39, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Tính bất biến (Immutable) của kiểu string trong C# có nghĩa là gì?",
+        code: null,
+        options: [
+          "Không thể gán giá trị mới cho biến string",
+          "Mọi thao tác sửa/nối chuỗi đều tạo ra một đối tượng string mới trên bộ nhớ thay vì sửa chuỗi cũ",
+          "Chuỗi không thể chứa ký tự đặc biệt",
+          "Chuỗi chỉ có độ dài tối đa 255 ký tự"
+        ],
+        answer: 1,
+        explanation: "Vì string bất biến, nối chuỗi nhiều lần trong vòng lặp bằng dấu + sẽ tạo nhiều rác bộ nhớ; nên dùng StringBuilder."
+      },
+      {
+        id: 40, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Khi cần nối chuỗi hàng nghìn lần trong một vòng lặp, lớp nào nên được sử dụng để tối ưu hiệu năng?",
+        code: null,
+        options: ["StringReader", "StringBuilder", "StringFormat", "CharArray"],
+        answer: 1,
+        explanation: "StringBuilder (thuộc System.Text) cho phép thay đổi nội dung trực tiếp trên bộ đệm, giảm cấp phát bộ nhớ."
+      },
+      {
+        id: 41, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Khai báo int[,] matrix = new int[3, 4]; tạo ra loại mảng nào?",
+        code: null,
+        options: [
+          "Mảng 1 chiều có 7 phần tử",
+          "Mảng 2 chiều hình chữ nhật (3 hàng, 4 cột)",
+          "Mảng răng cưa (Jagged Array)",
+          "Lỗi cú pháp"
+        ],
+        answer: 1,
+        explanation: "int[,] là mảng 2 chiều chuẩn (rectangular array), còn int[][] là mảng răng cưa (jagged array)."
+      },
+      {
+        id: 42, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Ký hiệu @ đặt trước chuỗi (ví dụ: @\"C:\\Users\\Admin\") có tác dụng gì?",
+        code: null,
+        options: [
+          "Chuỗi nội suy (chèn biến vào trong chuỗi)",
+          "Chuỗi nguyên văn (Verbatim string), bỏ qua các ký tự thoát như \\n, \\t",
+          "Chuyển toàn bộ chuỗi thành chữ hoa",
+          "Mã hóa chuỗi"
+        ],
+        answer: 1,
+        explanation: "Chuỗi @\"...\" giữ nguyên dấu gạch chéo ngược \\ rất tiện khi viết đường dẫn file."
+      },
+      {
+        id: 43, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Ký hiệu $ đặt trước chuỗi (ví dụ: $\"Xin chào {name}\") được gọi là gì?",
+        code: null,
+        options: [
+          "Chuỗi nguyên văn",
+          "Chuỗi nội suy (String Interpolation)",
+          "Chuỗi hằng số",
+          "Biểu thức chính quy"
+        ],
+        answer: 1,
+        explanation: "String Interpolation ($\"...\") cho phép nhúng trực tiếp biến hoặc biểu thức C# vào trong cặp { }."
+      },
+      {
+        id: 44, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Phương thức Trim() của kiểu string dùng để làm gì?",
+        code: null,
+        options: [
+          "Xóa tất cả khoảng trắng ở giữa chuỗi",
+          "Xóa các khoảng trắng thừa ở đầu và cuối chuỗi",
+          "Cắt chuỗi thành mảng",
+          "Chuyển chuỗi thành chữ thường"
+        ],
+        answer: 1,
+        explanation: "Trim() loại bỏ khoảng trắng (whitespace) ở hai đầu chuỗi; muốn xóa chỉ đầu hoặc cuối dùng TrimStart()/TrimEnd()."
+      },
+      {
+        id: 45, topic: "Mảng, Chuỗi & List", type: "Lý thuyết",
+        question: "Để sử dụng lớp List<T> trong C#, ta cần khai báo namespace nào?",
+        code: null,
+        options: ["System.IO", "System.Collections.Generic", "System.Text", "System.Data"],
+        answer: 1,
+        explanation: "List<T>, Dictionary<TKey, TValue>, Queue<T>, Stack<T> đều nằm trong System.Collections.Generic."
+      },
+      {
+        id: 46, topic: "Mảng, Chuỗi & List", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "int[] arr = { 10, 20, 30, 40 };\nConsole.WriteLine(arr[arr.Length - 1]);",
+        options: ["10", "30", "40", "Ném IndexOutOfRangeException"],
+        answer: 2,
+        explanation: "arr.Length là 4, nên arr[3] là phần tử cuối cùng có giá trị 40."
+      },
+      {
+        id: 47, topic: "Mảng, Chuỗi & List", type: "Đọc code",
+        question: "Kết quả in ra của đoạn code sau là gì?",
+        code: "List<int> list = new List<int> { 1, 2, 3 };\nlist.Add(4);\nlist.Remove(2);\nConsole.WriteLine(list.Count);",
+        options: ["2", "3", "4", "5"],
+        answer: 1,
+        explanation: "Ban đầu có 3 phần tử, Add(4) thành 4 phần tử, Remove(2) xóa phần tử có giá trị 2 => còn 3 phần tử."
+      },
+      {
+        id: 48, topic: "Mảng, Chuỗi & List", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả nào?",
+        code: "string s = \"CSharp\";\nConsole.WriteLine(s.Substring(1, 3));",
+        options: ["CSh", "Sha", "har", "CS"],
+        answer: 1,
+        explanation: "Substring(startIndex, length) bắt đầu từ vị trí 1 ('S') và lấy 3 ký tự => \"Sha\"."
+      },
+      {
+        id: 49, topic: "Mảng, Chuỗi & List", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "string data = \"An,Binh,Cuong\";\nstring[] names = data.Split(',');\nConsole.WriteLine(names[1]);",
+        options: ["An", "Binh", "Cuong", "An,Binh"],
+        answer: 1,
+        explanation: "Split(',') tách chuỗi thành mảng [\"An\", \"Binh\", \"Cuong\"], phần tử ở chỉ số 1 là \"Binh\"."
+      },
+      {
+        id: 50, topic: "Mảng, Chuỗi & List", type: "Đọc code",
+        question: "Điều gì xảy ra khi chạy đoạn code sau?",
+        code: "int[] nums = new int[3];\nConsole.WriteLine(nums[1]);",
+        options: ["In ra null", "In ra 0", "Lỗi biên dịch", "Ném IndexOutOfRangeException"],
+        answer: 1,
+        explanation: "Mảng int mới khởi tạo sẽ tự động gán giá trị mặc định của int là 0 cho tất cả phần tử."
+      },
+
+      /* ==================== 4. HÀM (METHOD) & THAM SỐ (15 câu: 10 LT, 5 Code) ==================== */
+      {
+        id: 51, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Từ khóa void trong khai báo phương thức (ví dụ: void Print()) có ý nghĩa gì?",
+        code: null,
+        options: [
+          "Phương thức không nhận tham số nào",
+          "Phương thức không trả về giá trị nào",
+          "Phương thức chỉ được gọi 1 lần",
+          "Phương thức trả về giá trị 0"
+        ],
+        answer: 1,
+        explanation: "void cho biết phương thức chỉ thực hiện hành động mà không trả về dữ liệu cho nơi gọi."
+      },
+      {
+        id: 52, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Sự khác biệt chính giữa từ khóa ref và out khi truyền tham số trong C# là gì?",
+        code: null,
+        options: [
+          "Biến truyền cho ref phải được khởi tạo trước khi gọi hàm, còn out thì không bắt buộc nhưng phải được gán giá trị bên trong hàm",
+          "out không thể thay đổi giá trị biến bên ngoài hàm",
+          "ref chỉ dùng cho kiểu string",
+          "Không có sự khác biệt nào"
+        ],
+        answer: 0,
+        explanation: "ref yêu cầu biến đã có giá trị trước khi truyền vào; out không cần khởi tạo trước nhưng bắt buộc phải gán trước khi hàm kết thúc."
+      },
+      {
+        id: 53, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Nạp chồng phương thức (Method Overloading) trong C# là gì?",
+        code: null,
+        options: [
+          "Nhiều phương thức cùng tên trong một lớp nhưng khác nhau về danh sách tham số (số lượng hoặc kiểu dữ liệu)",
+          "Hai phương thức giống hệt tên và tham số nhưng chỉ khác kiểu trả về",
+          "Viết lại phương thức của lớp cha ở lớp con",
+          "Gọi một phương thức nhiều lần trong vòng lặp"
+        ],
+        answer: 0,
+        explanation: "Overloading dựa vào chữ ký hàm (tên + số lượng/kiểu/thứ tự tham số). Chỉ khác kiểu trả về sẽ gây lỗi biên dịch."
+      },
+      {
+        id: 54, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Trong C#, khi khai báo tham số mặc định (Optional Parameter), quy tắc nào bắt buộc phải tuân theo?",
+        code: null,
+        options: [
+          "Tham số mặc định phải đặt ở đầu danh sách tham số",
+          "Tham số mặc định phải đặt ở cuối danh sách tham số (sau các tham số bắt buộc)",
+          "Chỉ được có tối đa 1 tham số mặc định",
+          "Chỉ áp dụng cho kiểu int"
+        ],
+        answer: 1,
+        explanation: "Tất cả tham số tùy chọn (có gán giá trị mặc định) phải nằm sau cùng trong danh sách tham số."
+      },
+      {
+        id: 55, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Từ khóa params trong khai báo void Sum(params int[] nums) cho phép điều gì?",
+        code: null,
+        options: [
+          "Truyền vào một số lượng tham số tùy ý cùng kiểu mà không cần tự tạo mảng",
+          "Truyền tham số theo tham chiếu",
+          "Trả về nhiều giá trị cùng lúc",
+          "Ngăn không cho sửa đổi tham số"
+        ],
+        answer: 0,
+        explanation: "params cho phép gọi hàm như Sum(1, 2, 3) hoặc Sum(1, 2, 3, 4, 5) rất linh hoạt."
+      },
+      {
+        id: 56, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Khi truyền một biến kiểu int vào hàm theo cách thông thường (không có ref/out), thay đổi giá trị tham số trong hàm sẽ ảnh hưởng thế nào đến biến gốc bên ngoài?",
+        code: null,
+        options: [
+          "Biến gốc thay đổi theo",
+          "Biến gốc không bị thay đổi",
+          "Biến gốc bị đặt về 0",
+          "Gây lỗi lúc chạy"
+        ],
+        answer: 1,
+        explanation: "Mặc định trong C# là truyền tham trị (pass by value): hàm chỉ nhận bản sao giá trị nên biến gốc không đổi."
+      },
+      {
+        id: 57, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Lệnh return; (không kèm giá trị) có thể được sử dụng trong phương thức kiểu void không?",
+        code: null,
+        options: [
+          "Không, sẽ báo lỗi biên dịch",
+          "Có, dùng để thoát sớm khỏi phương thức void",
+          "Chỉ dùng được trong vòng lặp",
+          "Chỉ dùng được trong hàm Main"
+        ],
+        answer: 1,
+        explanation: "Trong hàm void, lệnh return; hợp lệ và dùng để kết thúc hàm ngay lập tức."
+      },
+      {
+        id: 58, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Hàm đệ quy (Recursion) là gì?",
+        code: null,
+        options: [
+          "Hàm gọi lại chính nó và cần có điều kiện dừng",
+          "Hàm không có tham số",
+          "Hàm chỉ chạy trong vòng lặp for",
+          "Hàm trả về kiểu bool"
+        ],
+        answer: 0,
+        explanation: "Đệ quy là kỹ thuật hàm tự gọi chính nó; nếu thiếu điều kiện dừng sẽ gây lỗi tràn ngăn xếp (StackOverflowException)."
+      },
+      {
+        id: 59, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Hai khai báo int Calc(int a) và double Calc(int a) đặt trong cùng một class có hợp lệ không?",
+        code: null,
+        options: [
+          "Hợp lệ vì khác kiểu trả về",
+          "Không hợp lệ, trình biên dịch báo lỗi trùng chữ ký hàm",
+          "Hợp lệ nếu dùng từ khóa static",
+          "Chỉ hợp lệ trong Visual Studio bản mới"
+        ],
+        answer: 1,
+        explanation: "Kiểu trả về không thuộc chữ ký nạp chồng (overload signature), nên hai hàm này bị trùng nhau."
+      },
+      {
+        id: 60, topic: "Hàm (Method) & Tham số", type: "Lý thuyết",
+        question: "Khi gọi một phương thức có tham số ref hoặc out, lời gọi hàm cần viết như thế nào?",
+        code: null,
+        options: [
+          "Không cần ghi từ khóa ref/out ở nơi gọi",
+          "Bắt buộc phải ghi rõ từ khóa ref hoặc out ngay trước đối số ở nơi gọi",
+          "Chỉ cần ghi từ khóa ref, còn out thì không",
+          "Đặt ref/out ở sau tên hàm"
+        ],
+        answer: 1,
+        explanation: "C# yêu cầu ghi rõ ref hoặc out ở cả phần định nghĩa hàm lẫn nơi gọi hàm để người đọc dễ nhận biết biến có thể bị thay đổi."
+      },
+      {
+        id: 61, topic: "Hàm (Method) & Tham số", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "static void Change(int x) { x = 99; }\nstatic void Main()\n{\n    int a = 10;\n    Change(a);\n    Console.WriteLine(a);\n}",
+        options: ["99", "10", "0", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "a được truyền tham trị vào Change, nên x = 99 chỉ thay đổi bản sao cục bộ, a vẫn là 10."
+      },
+      {
+        id: 62, topic: "Hàm (Method) & Tham số", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả nào?",
+        code: "static void AddFive(ref int x) { x += 5; }\nstatic void Main()\n{\n    int a = 10;\n    AddFive(ref a);\n    Console.WriteLine(a);\n}",
+        options: ["10", "15", "5", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "Vì truyền bằng ref, x tham chiếu trực tiếp tới biến a, nên a tăng từ 10 lên 15."
+      },
+      {
+        id: 63, topic: "Hàm (Method) & Tham số", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "static void GetInfo(out int a, out int b)\n{\n    a = 3; b = 4;\n}\nstatic void Main()\n{\n    GetInfo(out int x, out int y);\n    Console.WriteLine(x + y);\n}",
+        options: ["0", "7", "34", "Lỗi biên dịch vì x, y chưa khởi tạo"],
+        answer: 1,
+        explanation: "C# cho phép khai báo biến inline với out và hàm gán a = 3, b = 4 => x + y = 7."
+      },
+      {
+        id: 64, topic: "Hàm (Method) & Tham số", type: "Đọc code",
+        question: "Kết quả của đoạn code sau là gì?",
+        code: "static int Mul(int a, int b = 2) => a * b;\nstatic void Main()\n{\n    Console.WriteLine(Mul(5));\n}",
+        options: ["5", "10", "0", "Lỗi biên dịch vì thiếu tham số b"],
+        answer: 1,
+        explanation: "b là tham số mặc định có giá trị 2, nên Mul(5) tương đương Mul(5, 2) = 10."
+      },
+      {
+        id: 65, topic: "Hàm (Method) & Tham số", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "static int Sum(params int[] nums)\n{\n    int s = 0;\n    foreach (int n in nums) s += n;\n    return s;\n}\nstatic void Main()\n{\n    Console.WriteLine(Sum(2, 4, 6));\n}",
+        options: ["6", "12", "3", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "params gom 2, 4, 6 thành mảng int[] và vòng lặp cộng dồn ra 12."
+      },
+
+      /* ==================== 5. OOP - HƯỚNG ĐỐI TƯỢNG (30 câu: 20 LT, 10 Code) ==================== */
+      {
+        id: 66, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "4 tính chất cốt lõi của Lập trình hướng đối tượng (OOP) là gì?",
+        code: null,
+        options: [
+          "Đóng gói, Kế thừa, Đa hình, Trừu tượng",
+          "Biên dịch, Thông dịch, Kế thừa, Đóng gói",
+          "Vòng lặp, Điều kiện, Mảng, Hàm",
+          "Class, Object, Struct, Interface"
+        ],
+        answer: 0,
+        explanation: "4 trụ cột của OOP gồm: Encapsulation (Đóng gói), Inheritance (Kế thừa), Polymorphism (Đa hình) và Abstraction (Trừu tượng)."
+      },
+      {
+        id: 67, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Mối quan hệ giữa Class (Lớp) và Object (Đối tượng) được mô tả đúng nhất là gì?",
+        code: null,
+        options: [
+          "Class là bản thiết kế (khuôn mẫu), còn Object là thực thể cụ thể được tạo ra từ Class đó",
+          "Object là bản thiết kế, còn Class là thực thể cụ thể",
+          "Class và Object hoàn toàn giống nhau",
+          "Một Class chỉ có thể tạo ra duy nhất 1 Object"
+        ],
+        answer: 0,
+        explanation: "Class định nghĩa thuộc tính và hành vi chung; từ 1 Class ta có thể dùng từ khóa new để tạo nhiều Object."
+      },
+      {
+        id: 68, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Constructor (Hàm khởi tạo) trong C# có đặc điểm nào sau đây?",
+        code: null,
+        options: [
+          "Trùng tên với Class và không có kiểu trả về (kể cả void)",
+          "Bắt buộc phải có kiểu trả về là void",
+          "Chỉ được có duy nhất 1 Constructor trong mỗi Class",
+          "Không thể nhận tham số"
+        ],
+        answer: 0,
+        explanation: "Constructor có tên trùng với tên lớp, không có kiểu trả về và tự động chạy khi khởi tạo đối tượng bằng new."
+      },
+      {
+        id: 69, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Nếu bạn không viết bất kỳ Constructor nào trong một Class, C# sẽ xử lý thế nào?",
+        code: null,
+        options: [
+          "Báo lỗi biên dịch",
+          "Tự động tạo ra một Constructor mặc định không tham số",
+          "Không cho phép dùng từ khóa new",
+          "Tự động chuyển Class thành static"
+        ],
+        answer: 1,
+        explanation: "Trình biên dịch tự sinh constructor mặc định không tham số. Lưu ý: nếu bạn tự viết 1 constructor có tham số, constructor mặc định sẽ không tự sinh nữa."
+      },
+      {
+        id: 70, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Trong C#, mức truy cập (Access Modifier) mặc định của một trường (field) hoặc phương thức bên trong Class nếu không ghi rõ là gì?",
+        code: null,
+        options: ["public", "private", "protected", "internal"],
+        answer: 1,
+        explanation: "Các thành viên bên trong class mặc định là private (đảm bảo tính đóng gói). Riêng bản thân class khai báo trong namespace mặc định là internal."
+      },
+      {
+        id: 71, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Access Modifier nào cho phép truy cập thành viên ở bên trong chính Class đó và các Class con kế thừa từ nó?",
+        code: null,
+        options: ["private", "protected", "internal", "public"],
+        answer: 1,
+        explanation: "protected giới hạn quyền truy cập trong nội bộ lớp hiện tại và các lớp dẫn xuất (lớp con)."
+      },
+      {
+        id: 72, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Access Modifier internal có phạm vi truy cập như thế nào?",
+        code: null,
+        options: [
+          "Chỉ trong cùng một Class",
+          "Trong cùng một Project / Assembly hiện tại",
+          "Mọi nơi kể cả Project khác",
+          "Chỉ trong các lớp con"
+        ],
+        answer: 1,
+        explanation: "internal cho phép mọi code nằm trong cùng một Assembly (Project) truy cập được."
+      },
+      {
+        id: 73, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Tính đóng gói (Encapsulation) trong C# thường được thực hiện bằng cách nào?",
+        code: null,
+        options: [
+          "Để tất cả field là public",
+          "Ẩn dữ liệu bằng private field và cung cấp Property (get/set) để kiểm soát truy cập",
+          "Kế thừa từ nhiều lớp cha",
+          "Dùng từ khóa static cho mọi biến"
+        ],
+        answer: 1,
+        explanation: "Đóng gói giúp bảo vệ dữ liệu hợp lệ thông qua các Property get/set thay vì phơi bày trực tiếp field."
+      },
+      {
+        id: 74, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Trong C#, một Class có thể kế thừa trực tiếp từ bao nhiêu Class cha?",
+        code: null,
+        options: ["Tối đa 1 Class cha (đơn kế thừa)", "Tối đa 2 Class cha", "Không giới hạn số Class cha", "Không hỗ trợ kế thừa Class"],
+        answer: 0,
+        explanation: "C# chỉ hỗ trợ đơn kế thừa đối với Class, nhưng một Class có thể triển khai (implement) nhiều Interface cùng lúc."
+      },
+      {
+        id: 75, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Ký hiệu nào được dùng để thể hiện kế thừa trong C# (ví dụ lớp Dog kế thừa lớp Animal)?",
+        code: null,
+        options: ["class Dog extends Animal", "class Dog : Animal", "class Dog inherits Animal", "class Dog -> Animal"],
+        answer: 1,
+        explanation: "C# dùng dấu hai chấm (:) cho cả kế thừa class và triển khai interface."
+      },
+      {
+        id: 76, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Từ khóa base trong lớp con dùng để làm gì?",
+        code: null,
+        options: [
+          "Tham chiếu tới đối tượng hiện tại",
+          "Gọi Constructor hoặc truy cập thành viên của lớp cha",
+          "Ngăn không cho lớp khác kế thừa",
+          "Khởi tạo đối tượng mới"
+        ],
+        answer: 1,
+        explanation: "base dùng để gọi constructor lớp cha (base(...)) hoặc gọi phương thức của lớp cha (base.Method())."
+      },
+      {
+        id: 77, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Từ khóa sealed đặt trước một Class (ví dụ: sealed class MyClass) có tác dụng gì?",
+        code: null,
+        options: [
+          "Không cho phép tạo đối tượng từ Class đó",
+          "Ngăn không cho bất kỳ Class nào khác kế thừa từ Class đó",
+          "Bắt buộc Class đó phải có phương thức trừu tượng",
+          "Cho phép kế thừa từ nhiều lớp"
+        ],
+        answer: 1,
+        explanation: "sealed (niêm phong) ngăn chặn việc kế thừa tiếp từ lớp đó (ví dụ lớp string trong C# là sealed)."
+      },
+      {
+        id: 78, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Để lớp con có thể ghi đè (override) một phương thức của lớp cha, phương thức ở lớp cha cần có từ khóa nào?",
+        code: null,
+        options: ["static", "virtual (hoặc abstract / override)", "private", "const"],
+        answer: 1,
+        explanation: "Phương thức ở lớp cha phải được đánh dấu là virtual hoặc abstract thì lớp con mới dùng override được."
+      },
+      {
+        id: 79, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Phát biểu nào sau đây đúng về Abstract Class (Lớp trừu tượng)?",
+        code: null,
+        options: [
+          "Có thể khởi tạo trực tiếp đối tượng bằng từ khóa new",
+          "Không thể khởi tạo trực tiếp bằng new; có thể chứa cả phương thức abstract và phương thức thông thường",
+          "Chỉ được chứa các phương thức không có thân hàm",
+          "Không thể có Constructor"
+        ],
+        answer: 1,
+        explanation: "Abstract class dùng làm khuôn mẫu cho lớp con kế thừa, không thể new trực tiếp nhưng vẫn có thể chứa code cài đặt sẵn và constructor."
+      },
+      {
+        id: 80, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Điểm khác nhau cơ bản giữa Interface và Abstract Class là gì?",
+        code: null,
+        options: [
+          "Một Class có thể triển khai nhiều Interface, nhưng chỉ kế thừa được 1 Abstract Class",
+          "Interface có thể chứa Constructor, còn Abstract Class thì không",
+          "Abstract Class không thể có field, còn Interface thì có",
+          "Interface không hỗ trợ tính đa hình"
+        ],
+        answer: 0,
+        explanation: "Interface giải quyết hạn chế đơn kế thừa của C# khi cho phép một class thực thi nhiều interface cùng lúc."
+      },
+      {
+        id: 81, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Từ khóa this bên trong một phương thức của Class đại diện cho điều gì?",
+        code: null,
+        options: [
+          "Lớp cha của lớp hiện tại",
+          "Đối tượng (instance) hiện tại đang gọi phương thức đó",
+          "Phương thức static",
+          "Namespace hiện tại"
+        ],
+        answer: 1,
+        explanation: "this trỏ tới thực thể hiện tại, thường dùng để phân biệt field với tham số trùng tên (ví dụ: this.name = name;)."
+      },
+      {
+        id: 82, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Đặc điểm của một thành viên (field hoặc method) được khai báo với từ khóa static là gì?",
+        code: null,
+        options: [
+          "Mỗi đối tượng có một bản sao riêng biệt",
+          "Thuộc về bản thân Class, dùng chung cho mọi đối tượng và gọi trực tiếp qua TênLớp.TênThànhViên",
+          "Chỉ gọi được sau khi dùng từ khóa new",
+          "Không thể thay đổi giá trị"
+        ],
+        answer: 1,
+        explanation: "Thành viên static tồn tại ở cấp độ lớp (ví dụ Math.Abs(), Console.WriteLine()), không cần tạo đối tượng để gọi."
+      },
+      {
+        id: 83, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Bên trong một phương thức static, bạn có thể truy cập trực tiếp một field không phải static (instance field) của cùng Class không?",
+        code: null,
+        options: [
+          "Có, truy cập bình thường",
+          "Không, vì phương thức static không gắn với đối tượng (this) cụ thể nào",
+          "Chỉ truy cập được nếu field đó là public",
+          "Chỉ truy cập được trong hàm Main"
+        ],
+        answer: 1,
+        explanation: "Phương thức static không có con trỏ this nên không thể truy cập trực tiếp thành viên instance trừ khi tạo đối tượng mới."
+      },
+      {
+        id: 84, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Khai báo public string Name { get; set; } trong C# được gọi là gì?",
+        code: null,
+        options: [
+          "Auto-implemented Property (Thuộc tính tự động)",
+          "Abstract Method",
+          "Static Field",
+          "Constructor"
+        ],
+        answer: 0,
+        explanation: "Auto-property giúp viết ngắn gọn khi không cần logic kiểm tra phức tạp trong get/set; trình biên dịch tự tạo backing field ẩn."
+      },
+      {
+        id: 85, topic: "OOP (Hướng đối tượng)", type: "Lý thuyết",
+        question: "Trong C#, mọi Class nếu không chỉ định lớp cha đều mặc định kế thừa từ lớp gốc nào?",
+        code: null,
+        options: ["System.Base", "System.Object (object)", "System.Class", "System.Root"],
+        answer: 1,
+        explanation: "System.Object là lớp cha gốc của mọi kiểu dữ liệu trong .NET (cung cấp sẵn ToString(), Equals(), GetHashCode())."
+      },
+      {
+        id: 86, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "class Animal {\n    public virtual void Speak() => Console.Write(\"Animal\");\n}\nclass Dog : Animal {\n    public override void Speak() => Console.Write(\"Woof\");\n}\n// Trong Main:\nAnimal a = new Dog();\na.Speak();",
+        options: ["Animal", "Woof", "AnimalWoof", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "Đây là tính đa hình (Polymorphism): dù biến a có kiểu Animal, nhưng đối tượng thực tế là Dog và Speak được override nên in ra \"Woof\"."
+      },
+      {
+        id: 87, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì (chú ý từ khóa new thay vì override)?",
+        code: "class A {\n    public void Show() => Console.Write(\"A\");\n}\nclass B : A {\n    public new void Show() => Console.Write(\"B\");\n}\n// Trong Main:\nA obj = new B();\nobj.Show();",
+        options: ["A", "B", "AB", "Lỗi biên dịch"],
+        answer: 0,
+        explanation: "Từ khóa new chỉ che khuất (method hiding) chứ không ghi đè đa hình. Gọi qua tham chiếu kiểu A sẽ chạy A.Show()."
+      },
+      {
+        id: 88, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra giá trị nào?",
+        code: "class Counter {\n    public static int Count = 0;\n    public Counter() { Count++; }\n}\n// Trong Main:\nnew Counter();\nnew Counter();\nConsole.WriteLine(Counter.Count);",
+        options: ["0", "1", "2", "Lỗi biên dịch"],
+        answer: 2,
+        explanation: "Count là biến static dùng chung. Mỗi lần new Counter() gọi constructor tăng Count lên 1 => sau 2 lần là 2."
+      },
+      {
+        id: 89, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra thứ tự nào?",
+        code: "class Parent {\n    public Parent() => Console.Write(\"P-\");\n}\nclass Child : Parent {\n    public Child() => Console.Write(\"C\");\n}\n// Trong Main:\nnew Child();",
+        options: ["C-P", "P-C", "C", "P-"],
+        answer: 1,
+        explanation: "Khi khởi tạo lớp con, Constructor của lớp cha luôn chạy trước, sau đó mới chạy Constructor của lớp con => \"P-C\"."
+      },
+      {
+        id: 90, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Điều gì xảy ra khi biên dịch đoạn code sau?",
+        code: "abstract class Shape {\n    public abstract double Area();\n}\n// Trong Main:\nShape s = new Shape();",
+        options: [
+          "Chạy bình thường, s.Area() trả về 0",
+          "Lỗi biên dịch vì không thể khởi tạo trực tiếp abstract class",
+          "Ném NullReferenceException lúc chạy",
+          "Tự động tạo lớp con ẩn danh"
+        ],
+        answer: 1,
+        explanation: "Không thể dùng từ khóa new trực tiếp với abstract class."
+      },
+      {
+        id: 91, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "class Box { public int Val; }\n// Trong Main:\nBox b1 = new Box { Val = 5 };\nBox b2 = b1;\nb2.Val = 10;\nConsole.WriteLine(b1.Val);",
+        options: ["5", "10", "0", "Lỗi biên dịch"],
+        answer: 1,
+        explanation: "Class là kiểu tham chiếu (Reference Type). b1 và b2 cùng trỏ tới một đối tượng trên Heap nên sửa b2.Val cũng làm b1.Val đổi thành 10."
+      },
+      {
+        id: 92, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả nào?",
+        code: "class Person {\n    private int _age;\n    public int Age {\n        get => _age;\n        set => _age = value < 0 ? 0 : value;\n    }\n}\n// Trong Main:\nPerson p = new Person { Age = -5 };\nConsole.WriteLine(p.Age);",
+        options: ["-5", "0", "Lỗi biên dịch", "Ném ngoại lệ"],
+        answer: 1,
+        explanation: "Setter kiểm tra nếu value < 0 thì gán 0, nên p.Age trả về 0."
+      },
+      {
+        id: 93, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Điều gì xảy ra với đoạn code sau?",
+        code: "class Student {\n    public string Name;\n    public Student(string name) { Name = name; }\n}\n// Trong Main:\nStudent s = new Student();",
+        options: [
+          "s.Name có giá trị null",
+          "Lỗi biên dịch vì không có constructor không tham số",
+          "s.Name có giá trị \"\"",
+          "Chạy bình thường"
+        ],
+        answer: 1,
+        explanation: "Khi bạn đã tự định nghĩa constructor có tham số Student(string name), C# không còn tự sinh constructor mặc định không tham số nữa."
+      },
+      {
+        id: 94, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "interface IFly { void Fly(); }\nclass Bird : IFly {\n    public void Fly() => Console.Write(\"Flying\");\n}\n// Trong Main:\nIFly f = new Bird();\nf.Fly();",
+        options: ["Flying", "Lỗi biên dịch vì không thể khai báo kiểu IFly", "Không in gì", "Ném ngoại lệ"],
+        answer: 0,
+        explanation: "Ta không thể new IFly(), nhưng hoàn toàn có thể khai báo biến kiểu interface IFly trỏ tới đối tượng triển khai nó (Bird)."
+      },
+      {
+        id: 95, topic: "OOP (Hướng đối tượng)", type: "Đọc code",
+        question: "Đoạn code sau có biên dịch được không?",
+        code: "sealed class Base {}\nclass Derived : Base {}",
+        options: [
+          "Biên dịch thành công",
+          "Lỗi biên dịch vì không thể kế thừa từ lớp sealed",
+          "Chỉ lỗi khi tạo đối tượng Derived",
+          "Biên dịch được nếu thêm public"
+        ],
+        answer: 1,
+        explanation: "Lớp Base được đánh dấu sealed nên trình biên dịch cấm mọi lớp khác kế thừa từ nó."
+      },
+
+      /* ==================== 6. LỖI & DEBUG TRÊN VISUAL STUDIO (15 câu: 10 LT, 5 Code) ==================== */
+      {
+        id: 96, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Khối lệnh finally trong cấu trúc try-catch-finally được thực thi khi nào?",
+        code: null,
+        options: [
+          "Chỉ khi có ngoại lệ xảy ra",
+          "Chỉ khi không có ngoại lệ xảy ra",
+          "Luôn luôn được thực thi dù có hay không có ngoại lệ",
+          "Chỉ khi khối catch bị bỏ trống"
+        ],
+        answer: 2,
+        explanation: "finally luôn chạy sau try/catch, thường dùng để đóng file, giải phóng tài nguyên hoặc kết nối."
+      },
+      {
+        id: 97, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Khi có nhiều khối catch nối tiếp nhau, thứ tự sắp xếp các loại Exception nào là đúng?",
+        code: null,
+        options: [
+          "Đặt Exception tổng quát lên đầu, các Exception cụ thể ở dưới",
+          "Đặt các Exception cụ thể (như DivideByZeroException) lên trước, Exception tổng quát ở cuối cùng",
+          "Thứ tự nào cũng được",
+          "Chỉ được phép có tối đa 1 khối catch"
+        ],
+        answer: 1,
+        explanation: "Nếu đặt catch (Exception) lên đầu, nó sẽ bắt hết mọi lỗi khiến các khối catch cụ thể phía dưới không bao giờ chạy được (lỗi biên dịch)."
+      },
+      {
+        id: 98, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Ngoại lệ NullReferenceException thường xảy ra khi nào?",
+        code: null,
+        options: [
+          "Chia một số nguyên cho 0",
+          "Truy cập phần tử vượt quá kích thước mảng",
+          "Cố gọi phương thức hoặc thuộc tính trên một biến đối tượng đang có giá trị null",
+          "Ép kiểu chuỗi chữ sang số"
+        ],
+        answer: 2,
+        explanation: "NullReferenceException là lỗi phổ biến nhất khi đối tượng chưa được khởi tạo (đang là null) nhưng lại truy cập thành viên của nó."
+      },
+      {
+        id: 99, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Trong Visual Studio, phím tắt mặc định để đặt hoặc gỡ một Breakpoint (điểm dừng) tại dòng code hiện tại là gì?",
+        code: null,
+        options: ["F5", "F9", "F10", "F12"],
+        answer: 1,
+        explanation: "Nhấn F9 (hoặc click vào lề trái của dòng code) để bật/tắt chấm đỏ Breakpoint."
+      },
+      {
+        id: 100, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Sự khác nhau giữa F5 (Start Debugging) và Ctrl + F5 (Start Without Debugging) trong Visual Studio là gì?",
+        code: null,
+        options: [
+          "F5 chạy kèm trình gỡ lỗi và dừng tại các Breakpoint; Ctrl + F5 chạy thẳng chương trình bỏ qua Breakpoint",
+          "Ctrl + F5 dùng để biên dịch nhưng không chạy",
+          "F5 chỉ chạy được với ứng dụng Web",
+          "Không có sự khác nhau"
+        ],
+        answer: 0,
+        explanation: "Dùng F5 khi cần dò lỗi từng bước với Breakpoint; dùng Ctrl + F5 khi muốn chạy nhanh chương trình."
+      },
+      {
+        id: 101, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Khi đang dừng ở một Breakpoint tại dòng gọi hàm, phím F10 (Step Over) và F11 (Step Into) khác nhau thế nào?",
+        code: null,
+        options: [
+          "F10 chạy qua lời gọi hàm mà không đi vào bên trong; F11 nhảy vào bên trong từng dòng của hàm đó",
+          "F11 chạy qua lời gọi hàm; F10 nhảy vào bên trong hàm",
+          "F10 dùng để dừng Debug, F11 dùng để chạy tiếp",
+          "Cả hai đều có tác dụng giống hệt nhau"
+        ],
+        answer: 0,
+        explanation: "Step Over (F10) bước qua hàm; Step Into (F11) đi sâu vào trong hàm để kiểm tra chi tiết."
+      },
+      {
+        id: 102, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Phím tắt Shift + F11 (Step Out) trong khi Debug trên Visual Studio có tác dụng gì?",
+        code: null,
+        options: [
+          "Tắt Visual Studio",
+          "Chạy nốt phần còn lại của hàm hiện tại và quay trở ra dòng gọi hàm ở bên ngoài",
+          "Xóa toàn bộ Breakpoint",
+          "Quay ngược lại dòng code trước đó"
+        ],
+        answer: 1,
+        explanation: "Khi bạn lỡ bấm F11 đi vào một hàm dài và muốn thoát nhanh ra ngoài hàm gọi nó, hãy bấm Shift + F11."
+      },
+      {
+        id: 103, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Cửa sổ Watch trong chế độ Debug của Visual Studio dùng để làm gì?",
+        code: null,
+        options: [
+          "Đo thời gian chạy chương trình",
+          "Tự gõ tên các biến hoặc biểu thức cụ thể mà bạn muốn theo dõi liên tục giá trị của chúng",
+          "Xem danh sách các file trong Project",
+          "Hiển thị lỗi biên dịch"
+        ],
+        answer: 1,
+        explanation: "Cửa sổ Watch cho phép bạn ghim và theo dõi giá trị của những biến/biểu thức quan trọng xuyên suốt quá trình Debug."
+      },
+      {
+        id: 104, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Cửa sổ Call Stack trong Visual Studio khi Debug hiển thị thông tin gì?",
+        code: null,
+        options: [
+          "Danh sách các hàm đang được gọi lồng nhau dẫn đến vị trí dừng hiện tại",
+          "Dung lượng RAM của máy tính",
+          "Các biến toàn cục",
+          "Lịch sử các lần lưu file"
+        ],
+        answer: 0,
+        explanation: "Call Stack cho biết chuỗi lời gọi hàm (ví dụ: Main -> ProcessOrder -> CalculateTax) giúp truy vết nguồn gốc lỗi."
+      },
+      {
+        id: 105, topic: "Lỗi & Debug trên Visual Studio", type: "Lý thuyết",
+        question: "Cửa sổ Locals trong Visual Studio hiển thị điều gì khi chương trình đang tạm dừng ở Breakpoint?",
+        code: null,
+        options: [
+          "Tự động liệt kê tất cả các biến cục bộ đang có trong phạm vi (scope) của hàm hiện tại",
+          "Danh sách các file trên ổ đĩa C",
+          "Các phím tắt của Visual Studio",
+          "Lịch sử Git"
+        ],
+        answer: 0,
+        explanation: "Locals tự động hiển thị toàn bộ biến cục bộ và giá trị hiện thời của chúng mà bạn không cần tự thêm như ở Watch."
+      },
+      {
+        id: 106, topic: "Lỗi & Debug trên Visual Studio", type: "Đọc code",
+        question: "Đoạn code sau in ra kết quả gì?",
+        code: "try\n{\n    int x = 10 / int.Parse(\"0\");\n    Console.Write(\"A\");\n}\ncatch (DivideByZeroException)\n{\n    Console.Write(\"B\");\n}\nfinally\n{\n    Console.Write(\"C\");\n}",
+        options: ["AC", "BC", "B", "ABC"],
+        answer: 1,
+        explanation: "10 / 0 ném DivideByZeroException nên bỏ qua 'A', nhảy vào catch in 'B', sau đó finally luôn chạy in 'C' => \"BC\"."
+      },
+      {
+        id: 107, topic: "Lỗi & Debug trên Visual Studio", type: "Đọc code",
+        question: "Đoạn code sau sẽ ném ra ngoại lệ nào lúc chạy?",
+        code: "string s = null;\nint n = s.Length;",
+        options: ["FormatException", "IndexOutOfRangeException", "NullReferenceException", "DivideByZeroException"],
+        answer: 2,
+        explanation: "Truy cập thuộc tính .Length của biến string đang là null sẽ gây NullReferenceException."
+      },
+      {
+        id: 108, topic: "Lỗi & Debug trên Visual Studio", type: "Đọc code",
+        question: "Đoạn code sau ném ra loại ngoại lệ nào?",
+        code: "int n = int.Parse(\"Hello\");",
+        options: ["FormatException", "NullReferenceException", "OverflowException", "IndexOutOfRangeException"],
+        answer: 0,
+        explanation: "Chuỗi \"Hello\" không đúng định dạng số nguyên nên int.Parse ném FormatException."
+      },
+      {
+        id: 109, topic: "Lỗi & Debug trên Visual Studio", type: "Đọc code",
+        question: "Đoạn code sau in ra gì?",
+        code: "try\n{\n    Console.Write(\"1\");\n    return;\n}\nfinally\n{\n    Console.Write(\"2\");\n}",
+        options: ["1", "12", "2", "Không in gì"],
+        answer: 1,
+        explanation: "Kể cả khi có lệnh return trong khối try, khối finally vẫn luôn được thực thi trước khi thoát khỏi hàm => in \"12\"."
+      },
+      {
+        id: 110, topic: "Lỗi & Debug trên Visual Studio", type: "Đọc code",
+        question: "Hàm đệ quy sau khi gọi Test(1) sẽ gây ra lỗi gì?",
+        code: "static void Test(int n)\n{\n    Test(n + 1);\n}",
+        options: ["DivideByZeroException", "StackOverflowException", "FormatException", "NullReferenceException"],
+        answer: 1,
+        explanation: "Hàm gọi đệ quy vô hạn không có điều kiện dừng làm tràn bộ nhớ ngăn xếp => StackOverflowException."
+      },
+
+      /* ==================== 7. GITHUB - GIAO DIỆN TRỰC QUAN (20 câu: 18 LT, 2 Tình huống) ==================== */
+      {
+        id: 111, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Trong GitHub, khái niệm Repository (Repo) là gì?",
+        code: null,
+        options: [
+          "Một trình biên dịch code C#",
+          "Kho lưu trữ chứa toàn bộ mã nguồn dự án và lịch sử các phiên bản thay đổi của nó",
+          "Tên tài khoản đăng nhập GitHub",
+          "Một loại file ảnh"
+        ],
+        answer: 1,
+        explanation: "Repository là kho chứa dự án, bao gồm các thư mục/file code và toàn bộ lịch sử commit."
+      },
+      {
+        id: 112, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Sự khác nhau giữa Local Repository và Remote Repository là gì?",
+        code: null,
+        options: [
+          "Local nằm trên máy tính cá nhân của bạn; Remote nằm trên máy chủ (như GitHub Web)",
+          "Remote nằm trên máy cá nhân; Local nằm trên đám mây",
+          "Local chỉ chứa ảnh, Remote chỉ chứa code",
+          "Không có sự khác nhau"
+        ],
+        answer: 0,
+        explanation: "Bạn code và commit trên Local Repository (máy cá nhân), sau đó Push lên Remote Repository (trên GitHub)."
+      },
+      {
+        id: 113, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Trên GitHub Web, sự khác nhau giữa Repository Public và Private là gì?",
+        code: null,
+        options: [
+          "Public ai trên Internet cũng có thể xem được; Private chỉ chủ sở hữu và những người được mời mới xem được",
+          "Private không thể dùng với Visual Studio",
+          "Public không thể chỉnh sửa code",
+          "Private miễn phí còn Public phải trả tiền"
+        ],
+        answer: 0,
+        explanation: "Public công khai mã nguồn cho cộng đồng; Private giữ kín dự án cho cá nhân hoặc nhóm được cấp quyền."
+      },
+      {
+        id: 114, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "File .gitignore trong một dự án C# trên GitHub dùng để làm gì?",
+        code: null,
+        options: [
+          "Chứa hướng dẫn cài đặt dự án",
+          "Khai báo danh sách các file/thư mục tạm (như bin/, obj/, .vs/) để Git bỏ qua không theo dõi và không đẩy lên GitHub",
+          "Lưu mật khẩu đăng nhập GitHub",
+          "Xóa toàn bộ dự án"
+        ],
+        answer: 1,
+        explanation: "File .gitignore giúp kho lưu trữ sạch sẽ, tránh đẩy các file biên dịch tạm (bin, obj) gây nặng và xung đột."
+      },
+      {
+        id: 115, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "File README.md trên GitHub Web thường có vai trò gì?",
+        code: null,
+        options: [
+          "Chứa mã nguồn chính của chương trình C#",
+          "Trang giới thiệu dự án (mô tả, hướng dẫn cài đặt, cách chạy) được hiển thị ngay trang chủ của Repo",
+          "File cấu hình Visual Studio",
+          "File chứa danh sách lỗi"
+        ],
+        answer: 1,
+        explanation: "GitHub Web tự động render file README.md (viết bằng Markdown) ngay dưới danh sách file để giới thiệu dự án."
+      },
+      {
+        id: 116, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Thao tác Clone Repository (trên GitHub Desktop hoặc trong Visual Studio) thực hiện việc gì?",
+        code: null,
+        options: [
+          "Tạo một bản sao đầy đủ của kho lưu trữ từ GitHub về máy tính cá nhân kèm theo lịch sử Git",
+          "Xóa kho lưu trữ trên GitHub",
+          "Đổi tên tài khoản GitHub",
+          "Chỉ tải về 1 file duy nhất không có liên kết Git"
+        ],
+        answer: 0,
+        explanation: "Clone tải toàn bộ dự án cùng liên kết tới Remote Repo về máy để bạn có thể Commit, Push, Pull."
+      },
+      {
+        id: 117, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Trên GitHub Desktop, thao tác Commit (điền Summary rồi bấm nút Commit to main) làm nhiệm vụ gì?",
+        code: null,
+        options: [
+          "Đẩy thẳng code lên GitHub Web ngay lập tức",
+          "Lưu lại một mốc thay đổi (snapshot) vào lịch sử Local Repository trên máy tính của bạn",
+          "Tải code mới từ đồng đội về",
+          "Xóa các thay đổi vừa viết"
+        ],
+        answer: 1,
+        explanation: "Commit chỉ lưu bản ghi thay đổi ở máy cá nhân (Local). Muốn đưa lên GitHub Web bạn cần bấm thêm nút Push."
+      },
+      {
+        id: 118, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Nút Push origin trên GitHub Desktop (hoặc nút mũi tên lên Push trong cửa sổ Git Changes của Visual Studio) dùng để làm gì?",
+        code: null,
+        options: [
+          "Tải code từ GitHub về máy",
+          "Đẩy các Commit đã lưu ở máy cá nhân lên Remote Repository trên GitHub",
+          "Tạo nhánh mới",
+          "Hủy bỏ các thay đổi chưa lưu"
+        ],
+        answer: 1,
+        explanation: "Push đồng bộ các commit mới từ Local lên Remote (GitHub) để người khác có thể thấy."
+      },
+      {
+        id: 119, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Sự khác nhau giữa nút Fetch origin và Pull origin trên GitHub Desktop (hoặc Fetch và Pull trong Visual Studio) là gì?",
+        code: null,
+        options: [
+          "Fetch chỉ kiểm tra và tải thông tin xem trên GitHub có thay đổi mới nào không (chưa gộp vào code máy bạn); Pull vừa tải về vừa tự động gộp vào code hiện tại",
+          "Fetch đẩy code lên GitHub; Pull xóa code",
+          "Pull chỉ kiểm tra thay đổi; Fetch mới tải code về",
+          "Hai nút này hoàn toàn giống nhau"
+        ],
+        answer: 0,
+        explanation: "Fetch an toàn để kiểm tra xem đồng đội đã đẩy gì mới chưa; Pull = Fetch + Merge vào nhánh hiện tại của bạn."
+      },
+      {
+        id: 120, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Khái niệm Branch (Nhánh) trên GitHub Desktop / Visual Studio dùng để làm gì?",
+        code: null,
+        options: [
+          "Tạo ra một luồng phát triển độc lập để làm tính năng mới hoặc sửa lỗi mà không làm ảnh hưởng đến nhánh chính (main)",
+          "Nén dung lượng dự án",
+          "Tạo bản sao mật khẩu",
+          "Chạy chương trình C# nhanh hơn"
+        ],
+        answer: 0,
+        explanation: "Làm việc trên nhánh riêng giúp nhánh main luôn ổn định; khi làm xong và kiểm thử ổn mới gộp (Merge) vào main."
+      },
+      {
+        id: 121, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Thao tác Merge (Gộp nhánh) trên GitHub Desktop hoặc Visual Studio có ý nghĩa gì?",
+        code: null,
+        options: [
+          "Xóa toàn bộ nhánh chính",
+          "Kết hợp các thay đổi (commit) từ một nhánh khác vào nhánh hiện tại",
+          "Đổi tên dự án",
+          "Tắt chế độ theo dõi Git"
+        ],
+        answer: 1,
+        explanation: "Merge ghép code từ nhánh tính năng (ví dụ feature-login) vào nhánh đích (ví dụ main)."
+      },
+      {
+        id: 122, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Trên GitHub Web, Pull Request (PR) là gì?",
+        code: null,
+        options: [
+          "Yêu cầu xóa tài khoản GitHub",
+          "Đề xuất gộp thay đổi từ nhánh của bạn vào nhánh đích (như main), cho phép các thành viên khác xem xét (review) và thảo luận code trước khi gộp",
+          "Nút tải file ZIP về máy",
+          "Thông báo lỗi biên dịch C#"
+        ],
+        answer: 1,
+        explanation: "Pull Request là quy trình chuẩn khi làm việc nhóm trên GitHub Web để kiểm duyệt code trước khi Merge."
+      },
+      {
+        id: 123, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Sự khác nhau giữa Fork và Clone trên GitHub là gì?",
+        code: null,
+        options: [
+          "Fork tạo bản sao Repo của người khác sang tài khoản GitHub Web của bạn; Clone tải Repo từ GitHub về máy tính cá nhân",
+          "Clone tạo bản sao trên GitHub Web; Fork tải về máy cá nhân",
+          "Fork chỉ dùng cho Repo Private",
+          "Hai khái niệm này giống hệt nhau"
+        ],
+        answer: 0,
+        explanation: "Fork diễn ra trên đám mây (giữa các tài khoản GitHub), còn Clone diễn ra từ GitHub xuống máy tính của bạn."
+      },
+      {
+        id: 124, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Trong cửa sổ Git Changes của Visual Studio, thao tác Stage (bấm dấu + bên cạnh file thay đổi) dùng để làm gì?",
+        code: null,
+        options: [
+          "Xóa file đó khỏi máy",
+          "Chọn lọc những file cụ thể bạn muốn đưa vào lần Commit sắp tới",
+          "Đẩy thẳng file đó lên GitHub Web",
+          "Mở file đó trên trình duyệt"
+        ],
+        answer: 1,
+        explanation: "Staging cho phép bạn chia nhỏ các thay đổi: chỉ những file được Stage mới nằm trong Commit tiếp theo."
+      },
+      {
+        id: 125, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Khi bạn chỉnh sửa nhầm một file code chưa Commit và muốn hủy bỏ toàn bộ thay đổi đó để quay về trạng thái của lần Commit gần nhất trên GitHub Desktop, bạn chọn thao tác nào?",
+        code: null,
+        options: ["Push origin", "Discard changes", "Create Pull Request", "Publish repository"],
+        answer: 1,
+        explanation: "Click chuột phải vào file ở tab Changes và chọn Discard changes (hoặc Undo Changes trong Visual Studio) sẽ hoàn tác file về bản commit gần nhất."
+      },
+      {
+        id: 126, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Tab History trên GitHub Desktop (hoặc cửa sổ Git Repository trong Visual Studio) cho phép bạn xem thông tin gì?",
+        code: null,
+        options: [
+          "Lịch sử các lần Commit (ai làm, lúc nào, mô tả gì và các dòng code đã thêm/xóa)",
+          "Lịch sử duyệt web của trình duyệt",
+          "Danh sách các phần mềm cài trên Windows",
+          "Tốc độ mạng Internet"
+        ],
+        answer: 0,
+        explanation: "History hiển thị dòng thời gian các commit và phần Diff (màu xanh là dòng thêm, màu đỏ là dòng xóa)."
+      },
+      {
+        id: 127, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Khi xem sự thay đổi (Diff) của một file trên GitHub Web, GitHub Desktop hoặc Visual Studio, các dòng có nền màu xanh lá (+) và màu đỏ (-) biểu thị điều gì?",
+        code: null,
+        options: [
+          "Màu xanh là code chạy đúng, màu đỏ là code lỗi cú pháp",
+          "Màu xanh (+) là dòng code mới được thêm vào, màu đỏ (-) là dòng code cũ đã bị xóa đi",
+          "Màu xanh là file ảnh, màu đỏ là file text",
+          "Màu xanh là nhánh main, màu đỏ là nhánh phụ"
+        ],
+        answer: 1,
+        explanation: "Trong giao diện Diff, dấu + màu xanh thể hiện nội dung thêm mới và dấu - màu đỏ thể hiện nội dung bị xóa."
+      },
+      {
+        id: 128, topic: "GitHub (Giao diện trực quan)", type: "Lý thuyết",
+        question: "Nguyên nhân phổ biến nhất gây ra Merge Conflict (Xung đột khi gộp) là gì?",
+        code: null,
+        options: [
+          "Mất kết nối Internet",
+          "Hai người (hoặc hai nhánh) cùng sửa nội dung tại cùng một vị trí dòng trong cùng một file, khiến Git không tự quyết định được nên giữ bản nào",
+          "Đặt tên file có chữ hoa",
+          "Dự án có quá nhiều file"
+        ],
+        answer: 1,
+        explanation: "Khi hai thay đổi đụng nhau trên cùng đoạn code, Git báo Conflict để lập trình viên tự chọn giữ bản nào."
+      },
+      {
+        id: 129, topic: "GitHub (Giao diện trực quan)", type: "Đọc code",
+        question: "Tình huống: Bạn vừa code xong trên máy cá nhân, đã bấm Commit trong Visual Studio, nhưng khi bấm Push thì Visual Studio báo bị từ chối vì đồng đội của bạn vừa Push code mới lên cùng nhánh đó trước bạn. Bạn nên làm gì tiếp theo trên giao diện?",
+        code: null,
+        options: [
+          "Xóa toàn bộ dự án trên máy rồi làm lại từ đầu",
+          "Bấm Pull để kéo thay đổi mới của đồng đội về máy, xử lý xung đột (nếu có), sau đó bấm Push lại",
+          "Tạo một tài khoản GitHub mới",
+          "Bấm Discard changes để xóa code của mình"
+        ],
+        answer: 1,
+        explanation: "Quy tắc làm việc nhóm: luôn Pull trước khi Push nếu Remote đã có commit mới hơn Local."
+      },
+      {
+        id: 130, topic: "GitHub (Giao diện trực quan)", type: "Đọc code",
+        question: "Tình huống: Khi Pull hoặc Merge trong Visual Studio xảy ra Merge Conflict, Visual Studio mở trình Merge Editor với 2 khung Incoming (từ nhánh kia) và Current (trên máy bạn) cùng khung Result ở dưới. Cách xử lý đúng là gì?",
+        code: null,
+        options: [
+          "Tắt Visual Studio đi mở lại để lỗi tự biến mất",
+          "Tick chọn phần code muốn giữ (Current, Incoming hoặc cả hai/tự sửa ở khung Result), bấm Accept Merge, sau đó Commit kết quả gộp",
+          "Xóa file bị xung đột khỏi Project",
+          "Chỉ cần bấm Push liên tục nhiều lần"
+        ],
+        answer: 1,
+        explanation: "Merge Editor của Visual Studio giúp chọn trực quan phần code cần giữ, bấm Accept Merge để đánh dấu đã giải quyết, rồi Commit để hoàn tất."
+      }
+    ];
+
+    /* ==========================================================================
+       STATE & PERSISTENCE (localStorage)
+       ========================================================================== */
+    const STORAGE_THEME = "cs_quiz_theme_v1";
+    const STORAGE_WRONG = "cs_quiz_wrong_ids_v1";
+
+    const state = {
+      mode: "practice",          // 'practice' | 'exam' | 'wrong'
+      selectedTopics: new Set(TOPICS),
+      questionCount: 20,         // 10 | 20 | 40 | 60 | 'all'
+      timePerQuestion: 45,       // seconds in exam mode
+      shuffleQuestions: true,
+      shuffleOptions: true,
+
+      // Active Quiz Session
+      sessionQuestions: [],      // array of { ...q, displayOptions: [...], correctDisplayIdx: number }
+      currentIndex: 0,
+      userAnswers: {},           // { [sessionIdx]: chosenDisplayIdx }
+      flagged: new Set(),        // Set of sessionIdx
+      timerInterval: null,
+      secondsElapsed: 0,
+      secondsRemaining: 0,
+      isFinished: false,
+      reviewFilter: "all"
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const $ = (id) => document.getElementById(id);
+
+    const homeScreen = $("homeScreen");
+    const quizScreen = $("quizScreen");
+    const resultScreen = $("resultScreen");
+
+    const headerTimer = $("headerTimer");
+    const headerSubmitBtn = $("headerSubmitBtn");
+    const themeToggleBtn = $("themeToggleBtn");
+
+    /* ==========================================================================
+       HELPER FUNCTIONS (Theme, Wrong History, Toast, Modal, Syntax Highlighter)
+       ========================================================================== */
+    function loadWrongIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_WRONG);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveWrongIds(set) {
+      try {
+        localStorage.setItem(STORAGE_WRONG, JSON.stringify(Array.from(set)));
+      } catch { /* ignore quota errors */ }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+      try { localStorage.setItem(STORAGE_THEME, theme); } catch {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
+      if (!saved) {
+        saved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      applyTheme(saved);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    let modalCallback = null;
+    function showModal(title, body, onConfirm, confirmText = "Đồng ý") {
+      $("modalTitle").textContent = title;
+      $("modalBody").textContent = body;
+      $("modalConfirmBtn").textContent = confirmText;
+      modalCallback = onConfirm;
+      $("modalBackdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      $("modalBackdrop").classList.add("hidden");
+      modalCallback = null;
+    }
+
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    /**
+     * Pure JS C# Syntax Highlighter with Line Numbers
+     */
+    function renderCodeBlock(code) {
+      const keywords = new Set([
+        "abstract","as","base","bool","break","byte","case","catch","char","checked","class","const",
+        "continue","decimal","default","delegate","do","double","else","enum","event","explicit","extern",
+        "false","finally","fixed","float","for","foreach","goto","if","implicit","in","int","interface",
+        "internal","is","lock","long","namespace","new","null","object","operator","out","override",
+        "params","private","protected","public","readonly","ref","return","sbyte","sealed","short",
+        "sizeof","stackalloc","static","string","struct","switch","this","throw","true","try","typeof",
+        "uint","ulong","unchecked","unsafe","ushort","using","var","virtual","void","volatile","while","get","set","value"
+      ]);
+      const types = new Set([
+        "Console","List","StringBuilder","Math","Convert","Exception","DivideByZeroException",
+        "NullReferenceException","FormatException","IndexOutOfRangeException","StackOverflowException",
+        "Animal","Dog","Shape","Box","Person","Student","Parent","Child","Counter","Bird","IFly","Base","Derived"
+      ]);
+
+      const lines = code.split("\n");
+      const rows = lines.map((line, idx) => {
+        let html = "";
+        let i = 0;
+        while (i < line.length) {
+          // Single-line comment
+          if (line[i] === "/" && line[i + 1] === "/") {
+            html += `<span class="tok-cmt">${escapeHtml(line.slice(i))}</span>`;
+            break;
+          }
+          // String literal (normal or interpolated)
+          if (line[i] === '"' || (line[i] === "$" && line[i + 1] === '"') || (line[i] === "@" && line[i + 1] === '"')) {
+            let start = i;
+            if (line[i] === "$" || line[i] === "@") i++;
+            i++; // skip opening quote
+            while (i < line.length) {
+              if (line[i] === "\\" && line[start] !== "@") { i += 2; continue; }
+              if (line[i] === '"') { i++; break; }
+              i++;
+            }
+            html += `<span class="tok-str">${escapeHtml(line.slice(start, i))}</span>`;
+            continue;
+          }
+          // Char literal
+          if (line[i] === "'") {
+            let start = i++;
+            while (i < line.length) {
+              if (line[i] === "\\") { i += 2; continue; }
+              if (line[i] === "'") { i++; break; }
+              i++;
+            }
+            html += `<span class="tok-str">${escapeHtml(line.slice(start, i))}</span>`;
+            continue;
+          }
+          // Number
+          if (/[0-9]/.test(line[i]) && (i === 0 || !/[A-Za-z0-9_]/.test(line[i - 1]))) {
+            let start = i;
+            while (i < line.length && /[0-9._fFdDmM]/.test(line[i])) i++;
+            html += `<span class="tok-num">${escapeHtml(line.slice(start, i))}</span>`;
+            continue;
+          }
+          // Identifier / Keyword / Type
+          if (/[A-Za-z_]/.test(line[i])) {
+            let start = i;
+            while (i < line.length && /[A-Za-z0-9_]/.test(line[i])) i++;
+            const word = line.slice(start, i);
+            if (keywords.has(word)) {
+              html += `<span class="tok-kw">${word}</span>`;
+            } else if (types.has(word)) {
+              html += `<span class="tok-type">${word}</span>`;
+            } else {
+              html += word;
+            }
+            continue;
+          }
+          html += escapeHtml(line[i]);
+          i++;
+        }
+        return `<tr><td class="line-num">${idx + 1}</td><td>${html || " "}</td></tr>`;
+      }).join("");
+
+      return `
+        <div class="code-wrapper">
+          <div class="code-header"><span>C# Code</span><span>${lines.length} dòng</span></div>
+          <table class="code-table">${rows}</table>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       SCREEN 1: HOME RENDER & LOGIC
+       ========================================================================== */
+    function renderTopicCheckboxes() {
+      const container = $("topicGrid");
+      container.innerHTML = TOPICS.map((topic, idx) => {
+        const count = QUESTIONS.filter(q => q.topic === topic).length;
+        const checked = state.selectedTopics.has(topic) ? "checked" : "";
+        return `
+          <label class="topic-item">
+            <span class="topic-left">
+              <input type="checkbox" data-topic="${topic}" ${checked} />
+              <span>${idx + 1}. ${topic}</span>
+            </span>
+            <span class="badge badge-accent">${count} câu</span>
+          </label>
+        `;
+      }).join("");
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const t = cb.getAttribute("data-topic");
+          if (cb.checked) state.selectedTopics.add(t);
+          else state.selectedTopics.delete(t);
+          updateHomeStats();
+        });
+      });
+    }
+
+    function getFilteredPool() {
+      const wrongIds = loadWrongIds();
+      return QUESTIONS.filter(q => {
+        if (!state.selectedTopics.has(q.topic)) return false;
+        if (state.mode === "wrong" && !wrongIds.has(q.id)) return false;
+        return true;
+      });
+    }
+
+    function updateHomeStats() {
+      const wrongIds = loadWrongIds();
+      $("statTotalQ").textContent = QUESTIONS.length;
+      $("statWrongQ").textContent = wrongIds.size;
+      $("modeWrongBadge").textContent = `${wrongIds.size} câu`;
+      $("statMatchedQ").textContent = getFilteredPool().length;
+
+      // Show/hide exam timer selector
+      if (state.mode === "exam") {
+        $("examTimeBox").classList.remove("hidden");
+        $("examTimeBox").style.display = "flex";
+      } else {
+        $("examTimeBox").classList.add("hidden");
+      }
+    }
+
+    function showScreen(screenName) {
+      homeScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      headerTimer.classList.add("hidden");
+      headerSubmitBtn.classList.add("hidden");
+
+      if (screenName === "home") {
+        stopTimer();
+        homeScreen.classList.remove("hidden");
+        updateHomeStats();
+      } else if (screenName === "quiz") {
+        quizScreen.classList.remove("hidden");
+        headerTimer.classList.remove("hidden");
+        headerSubmitBtn.classList.remove("hidden");
+      } else if (screenName === "result") {
+        stopTimer();
+        resultScreen.classList.remove("hidden");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ==========================================================================
+       SCREEN 2: QUIZ SESSION ENGINE
+       ========================================================================== */
+    function startQuiz(customPool = null) {
+      const pool = customPool || getFilteredPool();
+      if (pool.length === 0) {
+        if (state.mode === "wrong") {
+          showToast("Bạn chưa có câu làm sai nào trong các chuyên đề đã chọn!");
+        } else {
+          showToast("Vui lòng chọn ít nhất 1 chuyên đề!");
+        }
+        return;
+      }
+
+      let selected = state.shuffleQuestions ? shuffleArray(pool) : [...pool];
+      if (!customPool && state.questionCount !== "all") {
+        selected = selected.slice(0, Math.min(state.questionCount, selected.length));
+      }
+
+      // Prepare options (with optional shuffling)
+      state.sessionQuestions = selected.map(q => {
+        const indexedOpts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const finalOpts = state.shuffleOptions ? shuffleArray(indexedOpts) : indexedOpts;
+        return {
+          ...q,
+          displayOptions: finalOpts.map(o => o.text),
+          correctDisplayIdx: finalOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.flagged = new Set();
+      state.isFinished = false;
+      state.secondsElapsed = 0;
+      state.secondsRemaining = state.sessionQuestions.length * state.timePerQuestion;
+
+      showScreen("quiz");
+      startTimer();
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.secondsElapsed++;
+        if (state.mode === "exam") {
+          state.secondsRemaining--;
+          if (state.secondsRemaining <= 0) {
+            state.secondsRemaining = 0;
+            updateTimerDisplay();
+            showToast("Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
+            finishQuiz();
+            return;
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      if (state.mode === "exam") {
+        headerTimer.textContent = `⏱ ${formatTime(state.secondsRemaining)}`;
+        headerTimer.classList.toggle("urgent", state.secondsRemaining <= 60);
+      } else {
+        headerTimer.textContent = `⏱ ${formatTime(state.secondsElapsed)}`;
+        headerTimer.classList.remove("urgent");
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const idx = state.currentIndex;
+      const q = state.sessionQuestions[idx];
+      const total = state.sessionQuestions.length;
+      const chosen = state.userAnswers[idx];
+      const isPracticeAnswered = (state.mode !== "exam") && (chosen !== undefined);
+
+      $("qProgressBadge").textContent = `Câu ${idx + 1} / ${total}`;
+      $("qTopicBadge").textContent = q.topic;
+      $("qTypeBadge").textContent = q.type;
+      $("qTypeBadge").className = q.type === "Đọc code" ? "badge badge-warning" : "badge badge-success";
+
+      const isFlagged = state.flagged.has(idx);
+      $("flagBtn").textContent = isFlagged ? "⚑ Đã đánh dấu (F)" : "⚑ Đánh dấu (F)";
+      $("flagBtn").style.borderColor = isFlagged ? "var(--warning)" : "";
+      $("flagBtn").style.color = isFlagged ? "var(--warning)" : "";
+
+      $("questionText").textContent = q.question;
+
+      const codeContainer = $("codeContainer");
+      if (q.code) {
+        codeContainer.innerHTML = renderCodeBlock(q.code);
+        codeContainer.classList.remove("hidden");
+      } else {
+        codeContainer.innerHTML = "";
+        codeContainer.classList.add("hidden");
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const optsEl = $("optionsContainer");
+      optsEl.innerHTML = q.displayOptions.map((optText, optIdx) => {
+        let cls = "option-btn";
+        if (isPracticeAnswered) {
+          if (optIdx === q.correctDisplayIdx) cls += " correct";
+          else if (optIdx === chosen) cls += " wrong";
+        } else if (chosen === optIdx) {
+          cls += " selected";
+        }
+        return `
+          <button class="${cls}" data-opt="${optIdx}" ${isPracticeAnswered ? "disabled" : ""}>
+            <span class="option-key">${letters[optIdx]}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }).join("");
+
+      optsEl.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(Number(btn.getAttribute("data-opt"))));
+      });
+
+      // Explanation box in Practice / Wrong mode
+      const expBox = $("explanationBox");
+      if (isPracticeAnswered) {
+        const isCorrect = chosen === q.correctDisplayIdx;
+        expBox.className = `explanation-box ${isCorrect ? "correct" : "wrong"}`;
+        $("explanationTitle").textContent = isCorrect ? "✓ Chính xác!" : `✗ Chưa đúng — Đáp án đúng là ${letters[q.correctDisplayIdx]}`;
+        $("explanationText").textContent = q.explanation;
+        expBox.classList.remove("hidden");
+      } else {
+        expBox.classList.add("hidden");
+      }
+
+      $("prevBtn").disabled = idx === 0;
+      $("nextBtn").disabled = idx === total - 1;
+      $("answeredCountText").textContent = `${Object.keys(state.userAnswers).length}/${total}`;
+    }
+
+    function selectOption(optIdx) {
+      const idx = state.currentIndex;
+      if (state.mode !== "exam" && state.userAnswers[idx] !== undefined) return;
+
+      state.userAnswers[idx] = optIdx;
+
+      // Update wrong history immediately in practice/wrong modes
+      if (state.mode !== "exam") {
+        const q = state.sessionQuestions[idx];
+        const wrongIds = loadWrongIds();
+        if (optIdx === q.correctDisplayIdx) {
+          wrongIds.delete(q.id);
+        } else {
+          wrongIds.add(q.id);
+        }
+        saveWrongIds(wrongIds);
+      }
+
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const palette = $("questionPalette");
+      palette.innerHTML = state.sessionQuestions.map((q, i) => {
+        let cls = "q-num-btn";
+        if (i === state.currentIndex) cls += " current";
+        if (state.flagged.has(i)) cls += " flagged";
+
+        const chosen = state.userAnswers[i];
+        if (chosen !== undefined) {
+          if (state.mode === "exam") {
+            cls += " answered";
+          } else {
+            cls += chosen === q.correctDisplayIdx ? " correct" : " wrong";
+          }
+        }
+        return `<button class="${cls}" data-idx="${i}">${i + 1}</button>`;
+      }).join("");
+
+      palette.querySelectorAll(".q-num-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentIndex = Number(btn.getAttribute("data-idx"));
+          renderCurrentQuestion();
+          renderPalette();
+        });
+      });
+    }
+
+    function toggleFlag() {
+      const idx = state.currentIndex;
+      if (state.flagged.has(idx)) state.flagged.delete(idx);
+      else state.flagged.add(idx);
+      renderCurrentQuestion();
+      renderPalette();
+    }
+
+    function requestSubmitQuiz() {
+      const total = state.sessionQuestions.length;
+      const answered = Object.keys(state.userAnswers).length;
+      const unanswered = total - answered;
+      const msg = unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+        : "Bạn đã hoàn thành tất cả các câu hỏi. Xác nhận nộp bài để xem kết quả?";
+      showModal("Xác nhận nộp bài", msg, () => finishQuiz(), "Nộp bài");
+    }
+
+    /* ==========================================================================
+       SCREEN 3: RESULT & DETAILED REVIEW
+       ========================================================================== */
+    function finishQuiz() {
+      state.isFinished = true;
+      stopTimer();
+
+      const wrongIds = loadWrongIds();
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      const topicStats = {};
+      state.sessionQuestions.forEach((q, i) => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+
+        const chosen = state.userAnswers[i];
+        if (chosen === undefined) {
+          unansweredCount++;
+          wrongIds.add(q.id);
+        } else if (chosen === q.correctDisplayIdx) {
+          correctCount++;
+          topicStats[q.topic].correct++;
+          wrongIds.delete(q.id);
+        } else {
+          wrongCount++;
+          wrongIds.add(q.id);
+        }
+      });
+      saveWrongIds(wrongIds);
+
+      const total = state.sessionQuestions.length;
+      const percent = Math.round((correctCount / total) * 100);
+      const score10 = ((correctCount / total) * 10).toFixed(2);
+
+      $("resultModeBadge").textContent =
+        state.mode === "exam" ? "Kết quả Thi thử" :
+        state.mode === "wrong" ? "Kết quả Ôn câu hay sai" : "Kết quả Ôn tập";
+      $("resultScore10").textContent = `${score10} / 10`;
+      $("resultScore10").style.color = percent >= 80 ? "var(--success)" : percent >= 50 ? "var(--warning)" : "var(--danger)";
+      $("resultPercentText").textContent = `Tỷ lệ đúng: ${percent}% (${correctCount}/${total} câu)`;
+
+      $("resCorrect").textContent = correctCount;
+      $("resWrong").textContent = wrongCount;
+      $("resUnanswered").textContent = unansweredCount;
+      $("resTime").textContent = formatTime(state.secondsElapsed);
+
+      // Topic Breakdown Progress Bars
+      const breakdownEl = $("topicBreakdown");
+      breakdownEl.innerHTML = Object.entries(topicStats).map(([topic, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const color = pct >= 80 ? "var(--success)" : pct >= 50 ? "var(--warning)" : "var(--danger)";
+        return `
+          <div class="progress-row">
+            <div class="progress-header">
+              <span>${topic}</span>
+              <span style="color:${color};">${stat.correct}/${stat.total} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Toggle Retry Wrong button
+      const sessionWrongCount = wrongCount + unansweredCount;
+      $("retryWrongNowBtn").disabled = sessionWrongCount === 0;
+      $("retryWrongNowBtn").textContent = sessionWrongCount > 0
+        ? `Làm lại ngay ${sessionWrongCount} câu vừa sai`
+        : "Không có câu nào sai 🎉";
+
+      $("reviewSection").classList.add("hidden");
+      state.reviewFilter = "all";
+      renderReviewList();
+      showScreen("result");
+    }
+
+    function renderReviewList() {
+      const letters = ["A", "B", "C", "D"];
+      const container = $("reviewList");
+
+      const items = state.sessionQuestions
+        .map((q, i) => ({ q, i, chosen: state.userAnswers[i], isFlagged: state.flagged.has(i) }))
+        .filter(({ q, chosen, isFlagged }) => {
+          if (state.reviewFilter === "wrong") return chosen !== q.correctDisplayIdx;
+          if (state.reviewFilter === "flagged") return isFlagged;
+          return true;
+        });
+
+      if (items.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-secondary);text-align:center;padding:20px;">Không có câu hỏi nào khớp với bộ lọc này.</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, i, chosen, isFlagged }) => {
+        const isCorrect = chosen === q.correctDisplayIdx;
+        const statusBadge = chosen === undefined
+          ? `<span class="badge badge-warning">Bỏ trống</span>`
+          : isCorrect
+            ? `<span class="badge badge-success">✓ Đúng</span>`
+            : `<span class="badge badge-danger">✗ Sai</span>`;
+
+        const flagBadge = isFlagged ? `<span class="badge badge-warning">⚑ Flag</span>` : "";
+
+        const optsHtml = q.displayOptions.map((text, optIdx) => {
+          let style = "padding:8px 12px;border-radius:6px;border:1px solid var(--border-color);margin-bottom:6px;font-size:0.9rem;";
+          if (optIdx === q.correctDisplayIdx) {
+            style += "background:var(--success-soft);border-color:var(--success);font-weight:600;";
+          } else if (optIdx === chosen) {
+            style += "background:var(--danger-soft);border-color:var(--danger);";
+          }
+          const marker = optIdx === q.correctDisplayIdx ? " ✓" : (optIdx === chosen ? " ✗ (Bạn chọn)" : "");
+          return `<div style="${style}"><strong>${letters[optIdx]}.</strong> ${escapeHtml(text)}${marker}</div>`;
+        }).join("");
+
+        return `
+          <div class="review-item">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="badge badge-accent">Câu ${i + 1}</span>
+              <span class="badge badge-purple">${q.topic}</span>
+              ${statusBadge}
+              ${flagBadge}
+            </div>
+            <div style="font-weight:600;margin-bottom:10px;">${escapeHtml(q.question)}</div>
+            ${q.code ? renderCodeBlock(q.code) : ""}
+            <div style="margin-bottom:10px;">${optsHtml}</div>
+            <div class="explanation-box ${isCorrect ? "correct" : "wrong"}" style="margin-bottom:0;">
+              <div class="explanation-title">Giải thích</div>
+              <div>${escapeHtml(q.explanation)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & KEYBOARD SHORTCUTS
+       ========================================================================== */
+    function bindEvents() {
+      // Theme Toggle
+      themeToggleBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      // Brand click -> Home
+      $("brandHomeBtn").addEventListener("click", () => {
+        if (!quizScreen.classList.contains("hidden") && !state.isFinished) {
+          showModal("Rời khỏi bài làm?", "Tiến độ bài làm hiện tại sẽ không được lưu. Bạn muốn quay về màn hình chính?", () => showScreen("home"), "Về màn hình chính");
+        } else {
+          showScreen("home");
+        }
+      });
+
+      // Mode selection
+      $("modeGrid").querySelectorAll(".mode-card").forEach(card => {
+        card.addEventListener("click", () => {
+          $("modeGrid").querySelectorAll(".mode-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          state.mode = card.getAttribute("data-mode");
+          updateHomeStats();
+        });
+      });
+
+      // Time per question pills
+      $("timePerQPills").querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $("timePerQPills").querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.timePerQuestion = Number(btn.getAttribute("data-sec"));
+        });
+      });
+
+      // Question count pills
+      $("countPills").querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $("countPills").querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const val = btn.getAttribute("data-count");
+          state.questionCount = val === "all" ? "all" : Number(val);
+        });
+      });
+
+      // Select / Deselect all topics
+      $("selectAllTopicsBtn").addEventListener("click", () => {
+        TOPICS.forEach(t => state.selectedTopics.add(t));
+        renderTopicCheckboxes();
+        updateHomeStats();
+      });
+
+      $("deselectAllTopicsBtn").addEventListener("click", () => {
+        state.selectedTopics.clear();
+        renderTopicCheckboxes();
+        updateHomeStats();
+      });
+
+      // Shuffle checkboxes
+      $("shuffleQCheck").addEventListener("change", (e) => state.shuffleQuestions = e.target.checked);
+      $("shuffleOptCheck").addEventListener("change", (e) => state.shuffleOptions = e.target.checked);
+
+      // Clear wrong history
+      $("clearWrongBtn").addEventListener("click", () => {
+        if (loadWrongIds().size === 0) {
+          showToast("Danh sách câu sai hiện đang trống.");
+          return;
+        }
+        showModal("Xóa lịch sử câu sai?", "Toàn bộ danh sách các câu từng làm sai sẽ bị xóa khỏi trình duyệt.", () => {
+          saveWrongIds(new Set());
+          updateHomeStats();
+          showToast("Đã xóa lịch sử câu làm sai.");
+        }, "Xóa");
+      });
+
+      // Start Quiz
+      $("startQuizBtn").addEventListener("click", () => startQuiz());
+
+      // Quiz Controls
+      $("prevBtn").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+          renderPalette();
+        }
+      });
+
+      $("nextBtn").addEventListener("click", () => {
+        if (state.currentIndex < state.sessionQuestions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+          renderPalette();
+        }
+      });
+
+      $("flagBtn").addEventListener("click", toggleFlag);
+      $("finishQuizBtn").addEventListener("click", requestSubmitQuiz);
+      headerSubmitBtn.addEventListener("click", requestSubmitQuiz);
+
+      // Result Controls
+      $("retryWrongNowBtn").addEventListener("click", () => {
+        const wrongPool = state.sessionQuestions
+          .filter((q, i) => state.userAnswers[i] !== q.correctDisplayIdx)
+          .map(q => QUESTIONS.find(orig => orig.id === q.id))
+          .filter(Boolean);
+        if (wrongPool.length > 0) {
+          state.mode = "practice";
+          startQuiz(wrongPool);
+        }
+      });
+
+      $("toggleReviewBtn").addEventListener("click", () => {
+        const sec = $("reviewSection");
+        sec.classList.toggle("hidden");
+        if (!sec.classList.contains("hidden")) {
+          sec.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      $("backHomeBtn").addEventListener("click", () => showScreen("home"));
+
+      $("reviewFilterPills").querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $("reviewFilterPills").querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.reviewFilter = btn.getAttribute("data-filter");
+          renderReviewList();
+        });
+      });
+
+      // Modal buttons
+      $("modalCancelBtn").addEventListener("click", closeModal);
+      $("modalConfirmBtn").addEventListener("click", () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+
+      // Keyboard Shortcuts during Quiz
+      document.addEventListener("keydown", (e) => {
+        if (quizScreen.classList.contains("hidden") || !$("modalBackdrop").classList.contains("hidden")) return;
+        const key = e.key.toLowerCase();
+        if (["a", "b", "c", "d"].includes(key)) {
+          selectOption(["a", "b", "c", "d"].indexOf(key));
+        } else if (["1", "2", "3", "4"].includes(key)) {
+          selectOption(Number(key) - 1);
+        } else if (e.key === "ArrowRight" || e.key === "Enter") {
+          if (state.currentIndex < state.sessionQuestions.length - 1) {
+            state.currentIndex++;
+            renderCurrentQuestion();
+            renderPalette();
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderCurrentQuestion();
+            renderPalette();
+          }
+        } else if (key === "f") {
+          toggleFlag();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    initTheme();
+    renderTopicCheckboxes();
+    updateHomeStats();
+    bindEvents();
+  </script>
+</body>
+</html>
