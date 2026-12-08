@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="ClassLibrary1/ClassLibrary1.csproj" Id="8819204e-efdf-423d-af1e-949371accff9" />
+  <Project Path="ClassLibrary2/ClassLibrary2.csproj" Id="5e70c198-ac43-4663-ab30-20bcadd3fd58" />
   <Project Path="ClassLibrary3/ClassLibrary3.csproj" />
+  <Project Path="ClassLibrary4/F001_ErrorMessage.csproj" Id="d861cc06-2500-4e5e-9bcc-55f2ec28d360" />
 </Solution>
